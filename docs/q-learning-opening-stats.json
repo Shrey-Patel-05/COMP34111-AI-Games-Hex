@@ -1,0 +1,1062 @@
+{
+  "features": [
+    "bias",
+    "connection",
+    "opponent_connection",
+    "bridges",
+    "alternative_routes",
+    "win"
+  ],
+  "weights": [
+    -0.4518872917379822,
+    2.5576531603586075,
+    2.9058188656987705,
+    0.1981516748804657,
+    0.5340841037334065,
+    0.9999999999999982
+  ],
+  "seeds": {
+    "training": 73,
+    "sweep": 3000042,
+    "transfer": 4000042,
+    "test": 5000042
+  },
+  "original_sweep_5x5": [
+    {
+      "cell": [
+        0,
+        0
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        0,
+        1
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        0,
+        2
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        0,
+        3
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        0,
+        4
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        1,
+        0
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        1,
+        3
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        1,
+        4
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        2,
+        0
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        2,
+        2
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        2,
+        3
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        2,
+        4
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        3,
+        0
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        3,
+        1
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        3,
+        2
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        3,
+        3
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        3,
+        4
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        4,
+        0
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        4,
+        1
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        4,
+        2
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        4,
+        3
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        4,
+        4
+      ],
+      "swap": {
+        "wins": 12,
+        "games": 12,
+        "swaps": 12
+      },
+      "placement": {
+        "wins": 0,
+        "games": 12,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    }
+  ],
+  "continuation_training": {
+    "games_per_branch": 500,
+    "wins": {
+      "swap": 239,
+      "placement": 113
+    },
+    "weights": [
+      -0.4518872917379822,
+      2.5576531603586075,
+      2.9058188656987705,
+      0.1981516748804657,
+      0.5340841037334065,
+      0.9999999999999982
+    ],
+    "sweep": [
+      {
+        "cell": [
+          4,
+          3
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 3,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.25
+      },
+      {
+        "cell": [
+          0,
+          1
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 1,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.08333333333333333
+      },
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          0,
+          3
+        ],
+        "swap": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          0,
+          4
+        ],
+        "swap": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          1,
+          0
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          1,
+          1
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          1,
+          2
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          1,
+          4
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          2,
+          1
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          2,
+          2
+        ],
+        "swap": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          2,
+          3
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          2,
+          4
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          3,
+          0
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          3,
+          2
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          3,
+          4
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          4,
+          0
+        ],
+        "swap": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          4,
+          1
+        ],
+        "swap": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          4,
+          4
+        ],
+        "swap": {
+          "wins": 12,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          1,
+          3
+        ],
+        "swap": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 6,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "swap": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 6,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "swap": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      },
+      {
+        "cell": [
+          4,
+          2
+        ],
+        "swap": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 12
+        },
+        "placement": {
+          "wins": 0,
+          "games": 12,
+          "swaps": 0
+        },
+        "worst_win_rate": 0.0
+      }
+    ]
+  },
+  "shortlist_11x11": [
+    {
+      "cell": [
+        10,
+        8
+      ],
+      "swap": {
+        "wins": 5,
+        "games": 6,
+        "swaps": 6
+      },
+      "placement": {
+        "wins": 6,
+        "games": 6,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.8333333333333334
+    },
+    {
+      "cell": [
+        0,
+        0
+      ],
+      "swap": {
+        "wins": 6,
+        "games": 6,
+        "swaps": 6
+      },
+      "placement": {
+        "wins": 0,
+        "games": 6,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        0,
+        2
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 6,
+        "swaps": 6
+      },
+      "placement": {
+        "wins": 6,
+        "games": 6,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        0,
+        10
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 6,
+        "swaps": 6
+      },
+      "placement": {
+        "wins": 6,
+        "games": 6,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    },
+    {
+      "cell": [
+        0,
+        8
+      ],
+      "swap": {
+        "wins": 0,
+        "games": 6,
+        "swaps": 6
+      },
+      "placement": {
+        "wins": 0,
+        "games": 6,
+        "swaps": 0
+      },
+      "worst_win_rate": 0.0
+    }
+  ],
+  "final": {
+    "5": {
+      "selected_opening": [
+        4,
+        3
+      ],
+      "starting_red": {
+        "baseline": {
+          "wins": 0,
+          "games": 24,
+          "swaps": 24
+        },
+        "swap": {
+          "wins": 24,
+          "games": 24,
+          "swaps": 24
+        },
+        "placement": {
+          "wins": 6,
+          "games": 24,
+          "swaps": 0
+        },
+        "free_choice": {
+          "wins": 24,
+          "games": 24,
+          "swaps": 24
+        }
+      },
+      "starting_blue": {
+        "baseline": {
+          "wins": 24,
+          "games": 24,
+          "swaps": 24
+        },
+        "selected_weights": {
+          "wins": 24,
+          "games": 24,
+          "swaps": 24
+        }
+      }
+    },
+    "11": {
+      "selected_opening": [
+        10,
+        8
+      ],
+      "starting_red": {
+        "baseline": {
+          "wins": 0,
+          "games": 24,
+          "swaps": 24
+        },
+        "swap": {
+          "wins": 18,
+          "games": 24,
+          "swaps": 24
+        },
+        "placement": {
+          "wins": 24,
+          "games": 24,
+          "swaps": 0
+        },
+        "free_choice": {
+          "wins": 12,
+          "games": 24,
+          "swaps": 24
+        }
+      },
+      "starting_blue": {
+        "baseline": {
+          "wins": 24,
+          "games": 24,
+          "swaps": 24
+        },
+        "selected_weights": {
+          "wins": 24,
+          "games": 24,
+          "swaps": 24
+        }
+      }
+    }
+  }
+}

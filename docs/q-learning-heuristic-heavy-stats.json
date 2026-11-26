@@ -1,0 +1,235 @@
+{
+  "features": [
+    "bias",
+    "connection",
+    "opponent_connection",
+    "bridges",
+    "alternative_routes",
+    "win"
+  ],
+  "weights": [
+    -0.6124041670809782,
+    3.008016960648541,
+    2.5419640973010162,
+    0.24430069856471368,
+    0.052979737475369534,
+    0.9999999999999982
+  ],
+  "training": {
+    "size": 5,
+    "episodes": 4400,
+    "seed": 42,
+    "alpha": 0.03,
+    "gamma": 0.98,
+    "epsilon_start": 0.3,
+    "epsilon_end": 0.03,
+    "heuristic_pairs_per_random_pair": 10
+  },
+  "initial_weights": [
+    0.0,
+    0.3,
+    0.3,
+    0.04,
+    0.02,
+    0.65
+  ],
+  "training_seconds": 36.44,
+  "training_results": {
+    "random": {
+      "games": 400,
+      "wins": 399
+    },
+    "heuristic": {
+      "games": 4000,
+      "wins": 903
+    }
+  },
+  "evaluation_seed": 2000042,
+  "initial": {
+    "random": {
+      "RED": {
+        "wins": 50,
+        "games": 50,
+        "win_rate": 1.0,
+        "games_with_swap": 23,
+        "decisions": 277,
+        "mean_ms": 0.644,
+        "median_ms": 0.62,
+        "p95_ms": 1.095
+      },
+      "BLUE": {
+        "wins": 50,
+        "games": 50,
+        "win_rate": 1.0,
+        "games_with_swap": 31,
+        "decisions": 254,
+        "mean_ms": 0.681,
+        "median_ms": 0.641,
+        "p95_ms": 0.963
+      }
+    },
+    "heuristic": {
+      "RED": {
+        "wins": 0,
+        "games": 50,
+        "win_rate": 0.0,
+        "games_with_swap": 50,
+        "decisions": 250,
+        "mean_ms": 0.67,
+        "median_ms": 0.66,
+        "p95_ms": 1.067
+      },
+      "BLUE": {
+        "wins": 50,
+        "games": 50,
+        "win_rate": 1.0,
+        "games_with_swap": 50,
+        "decisions": 250,
+        "mean_ms": 0.617,
+        "median_ms": 0.602,
+        "p95_ms": 0.905
+      }
+    }
+  },
+  "trained": {
+    "random": {
+      "RED": {
+        "wins": 50,
+        "games": 50,
+        "win_rate": 1.0,
+        "games_with_swap": 23,
+        "decisions": 446,
+        "mean_ms": 0.506,
+        "median_ms": 0.48,
+        "p95_ms": 0.933
+      },
+      "BLUE": {
+        "wins": 50,
+        "games": 50,
+        "win_rate": 1.0,
+        "games_with_swap": 31,
+        "decisions": 405,
+        "mean_ms": 0.466,
+        "median_ms": 0.46,
+        "p95_ms": 0.813
+      }
+    },
+    "heuristic": {
+      "RED": {
+        "wins": 0,
+        "games": 50,
+        "win_rate": 0.0,
+        "games_with_swap": 50,
+        "decisions": 250,
+        "mean_ms": 0.735,
+        "median_ms": 0.686,
+        "p95_ms": 1.155
+      },
+      "BLUE": {
+        "wins": 50,
+        "games": 50,
+        "win_rate": 1.0,
+        "games_with_swap": 50,
+        "decisions": 250,
+        "mean_ms": 0.664,
+        "median_ms": 0.632,
+        "p95_ms": 1.133
+      }
+    }
+  },
+  "extra_evaluation": {
+    "size": 11,
+    "initial": {
+      "random": {
+        "RED": {
+          "wins": 12,
+          "games": 12,
+          "win_rate": 1.0,
+          "games_with_swap": 4,
+          "decisions": 139,
+          "mean_ms": 19.138,
+          "median_ms": 18.25,
+          "p95_ms": 25.745
+        },
+        "BLUE": {
+          "wins": 12,
+          "games": 12,
+          "win_rate": 1.0,
+          "games_with_swap": 10,
+          "decisions": 136,
+          "mean_ms": 18.362,
+          "median_ms": 17.784,
+          "p95_ms": 24.137
+        }
+      },
+      "heuristic": {
+        "RED": {
+          "wins": 0,
+          "games": 12,
+          "win_rate": 0.0,
+          "games_with_swap": 12,
+          "decisions": 132,
+          "mean_ms": 19.242,
+          "median_ms": 18.571,
+          "p95_ms": 27.145
+        },
+        "BLUE": {
+          "wins": 12,
+          "games": 12,
+          "win_rate": 1.0,
+          "games_with_swap": 12,
+          "decisions": 132,
+          "mean_ms": 18.303,
+          "median_ms": 17.802,
+          "p95_ms": 24.018
+        }
+      }
+    },
+    "trained": {
+      "random": {
+        "RED": {
+          "wins": 12,
+          "games": 12,
+          "win_rate": 1.0,
+          "games_with_swap": 4,
+          "decisions": 618,
+          "mean_ms": 9.81,
+          "median_ms": 9.195,
+          "p95_ms": 19.803
+        },
+        "BLUE": {
+          "wins": 12,
+          "games": 12,
+          "win_rate": 1.0,
+          "games_with_swap": 10,
+          "decisions": 615,
+          "mean_ms": 9.997,
+          "median_ms": 8.824,
+          "p95_ms": 20.477
+        }
+      },
+      "heuristic": {
+        "RED": {
+          "wins": 0,
+          "games": 12,
+          "win_rate": 0.0,
+          "games_with_swap": 12,
+          "decisions": 132,
+          "mean_ms": 19.172,
+          "median_ms": 18.494,
+          "p95_ms": 25.684
+        },
+        "BLUE": {
+          "wins": 12,
+          "games": 12,
+          "win_rate": 1.0,
+          "games_with_swap": 12,
+          "decisions": 132,
+          "mean_ms": 18.164,
+          "median_ms": 17.696,
+          "p95_ms": 23.774
+        }
+      }
+    }
+  }
+}

@@ -90,6 +90,58 @@ python3 Hex.py -p1 "agents.Group007.MyAgent MyAgent" -p2 "agents.DefaultAgents.N
 python3 check_submission.py Group007      # checks agents/Group007/
 ```
 
+## Approximate Q-learning example
+
+The experimental Q-learning agent scores every legal move with a linear
+model. It uses edge-to-edge connection costs, bridges weighted by their
+estimated contribution to a connecting route, spare cells along nearly
+cheapest routes, and a completed-connection feature. Swap is evaluated from
+the colour the agent would take over. Equal scores favour cells nearer the
+centre, then row order.
+
+```bash
+python3 Hex.py -p1 "agents.QLearningAgent.QLearningAgent QLearningAgent" --seed 42 -l
+python3 train_q_learning.py --extra-eval-size 11 --stats docs/q-learning-stats.json
+```
+
+To play Red against the Q-learning agent in your terminal, run this from the
+repository root:
+
+```bash
+python Hex.py --debug -p1 "agents.DefaultAgents.HumanAgent HumanAgent" -p1Name You -p2 "agents.QLearningAgent.QLearningAgent QLearningAgent" -p2Name "Q-learning"
+```
+
+Enter a zero-based row and column separated by a space, such as `5 5` on
+the default 11×11 board. Red connects top to bottom, and Blue connects left
+to right. To start as Blue, exchange the two agent specifications and
+their names. As Blue, you can enter `swap` on turn 2 to take over Red.
+`--debug` gives the human player access to the terminal and disables the
+move time limit.
+
+The training runner alternates starting sides and trains against a random
+policy and a fixed heuristic with seeded tie-breaking. It starts from the
+heuristic weights and decays exploration from 30% to 3%. Evaluation freezes
+each model, disables exploration, and compares it against the same opponent
+policies with seeds held out from training. Decision timings measure move
+selection in the runner and exclude engine IPC and logging.
+
+The default run trains on 5×5 boards and saves the model next to the agent.
+The optional 11×11 evaluation measures transfer to the standard board size.
+Use `--weights` to save a trial checkpoint elsewhere. The benchmark report
+records configuration, side-specific wins, swaps, and decision times.
+[Benchmark results](docs/q-learning-stats.json)
+
+To test openings against the heuristic's swap and placement replies:
+
+```bash
+python3 train_hex_opening.py docs/q-learning-heuristic-heavy-stats.json docs/q-learning-opening-stats.json --model agents/QLearningAgent/opening_weights.json
+python3 Hex.py -p1 "agents.QLearningAgent.QLearningAgent OpeningQLearningAgent" --seed 42 -l
+```
+
+The experiment sweeps 5×5 openings, retrains continuation play if no opening
+wins at least half its games in both branches, and tests a shortlist on
+11×11. Its report includes the chosen openings, weights, and fresh-seed results.
+
 ## Run the tests
 
 ```bash

@@ -1,0 +1,430 @@
+{
+  "features": [
+    "bias",
+    "connection",
+    "opponent_connection",
+    "bridges",
+    "alternative_routes",
+    "win"
+  ],
+  "openings": {
+    "5": [
+      4,
+      3
+    ],
+    "11": [
+      10,
+      8
+    ]
+  },
+  "weights": [
+    -0.4518872917379822,
+    2.5576531603586075,
+    2.9058188656987705,
+    0.1981516748804657,
+    0.5340841037334065,
+    0.9999999999999982
+  ],
+  "selected_after_games": 0,
+  "training": {
+    "size": 11,
+    "seed": 179,
+    "alpha": 0.005,
+    "gamma": 0.98,
+    "epsilon_start": 0.12,
+    "epsilon_end": 0.03,
+    "opening_cells": [
+      [
+        10,
+        8
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        9,
+        8
+      ]
+    ],
+    "opponents": [
+      "heuristic",
+      "blocking"
+    ],
+    "focus": "swap",
+    "results": {
+      "placement": {
+        "wins": 13,
+        "games": 36
+      },
+      "swap": {
+        "wins": 52,
+        "games": 120
+      },
+      "blue": {
+        "wins": 19,
+        "games": 24
+      }
+    }
+  },
+  "opponents": {
+    "heuristic": [
+      0.0,
+      0.3,
+      0.3,
+      0.04,
+      0.02,
+      0.65
+    ],
+    "blocking": [
+      0.0,
+      0.2,
+      0.52,
+      0.04,
+      0.02,
+      0.85
+    ],
+    "connection": [
+      0.0,
+      0.52,
+      0.2,
+      0.04,
+      0.02,
+      0.85
+    ]
+  },
+  "validation_seed": 6000042,
+  "test_seed": 7000042,
+  "snapshots": [
+    {
+      "games": 0,
+      "weights": [
+        -0.4518872917379822,
+        2.5576531603586075,
+        2.9058188656987705,
+        0.1981516748804657,
+        0.5340841037334065,
+        0.9999999999999982
+      ],
+      "validation": {
+        "heuristic": {
+          "placement": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 0
+          },
+          "swap": {
+            "wins": 1,
+            "games": 3,
+            "swaps": 3
+          },
+          "blue": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 3
+          }
+        },
+        "blocking": {
+          "placement": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 0
+          },
+          "swap": {
+            "wins": 1,
+            "games": 3,
+            "swaps": 3
+          },
+          "blue": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 3
+          }
+        }
+      }
+    },
+    {
+      "games": 60,
+      "weights": [
+        -0.3881544958232047,
+        2.5558828042571906,
+        2.8685569499624086,
+        0.18336156885031313,
+        0.5582059667097008,
+        0.9999999999999982
+      ],
+      "validation": {
+        "heuristic": {
+          "placement": {
+            "wins": 0,
+            "games": 3,
+            "swaps": 0
+          },
+          "swap": {
+            "wins": 1,
+            "games": 3,
+            "swaps": 3
+          },
+          "blue": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 3
+          }
+        },
+        "blocking": {
+          "placement": {
+            "wins": 0,
+            "games": 3,
+            "swaps": 0
+          },
+          "swap": {
+            "wins": 1,
+            "games": 3,
+            "swaps": 3
+          },
+          "blue": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 3
+          }
+        }
+      }
+    },
+    {
+      "games": 120,
+      "weights": [
+        -0.34148689902298757,
+        2.5269331053396438,
+        2.8588678958941838,
+        0.17523990122359137,
+        0.5949711258212658,
+        0.9999999999999982
+      ],
+      "validation": {
+        "heuristic": {
+          "placement": {
+            "wins": 0,
+            "games": 3,
+            "swaps": 0
+          },
+          "swap": {
+            "wins": 2,
+            "games": 3,
+            "swaps": 3
+          },
+          "blue": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 3
+          }
+        },
+        "blocking": {
+          "placement": {
+            "wins": 0,
+            "games": 3,
+            "swaps": 0
+          },
+          "swap": {
+            "wins": 2,
+            "games": 3,
+            "swaps": 3
+          },
+          "blue": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 3
+          }
+        }
+      }
+    },
+    {
+      "games": 180,
+      "weights": [
+        -0.28817850530227607,
+        2.5113290198036555,
+        2.8328705031067063,
+        0.16096822961536997,
+        0.6152111175665594,
+        0.9999999999999982
+      ],
+      "validation": {
+        "heuristic": {
+          "placement": {
+            "wins": 0,
+            "games": 3,
+            "swaps": 0
+          },
+          "swap": {
+            "wins": 2,
+            "games": 3,
+            "swaps": 3
+          },
+          "blue": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 3
+          }
+        },
+        "blocking": {
+          "placement": {
+            "wins": 0,
+            "games": 3,
+            "swaps": 0
+          },
+          "swap": {
+            "wins": 2,
+            "games": 3,
+            "swaps": 3
+          },
+          "blue": {
+            "wins": 3,
+            "games": 3,
+            "swaps": 3
+          }
+        }
+      }
+    }
+  ],
+  "test": {
+    "baseline": {
+      "heuristic": {
+        "placement": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 0
+        },
+        "swap": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        },
+        "blue": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 6
+        },
+        "free_choice": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        }
+      },
+      "blocking": {
+        "placement": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 0
+        },
+        "swap": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        },
+        "blue": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 6
+        },
+        "free_choice": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        }
+      },
+      "connection": {
+        "placement": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 0
+        },
+        "swap": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        },
+        "blue": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 6
+        },
+        "free_choice": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        }
+      }
+    },
+    "selected": {
+      "heuristic": {
+        "placement": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 0
+        },
+        "swap": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        },
+        "blue": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 6
+        },
+        "free_choice": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        }
+      },
+      "blocking": {
+        "placement": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 0
+        },
+        "swap": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        },
+        "blue": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 6
+        },
+        "free_choice": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        }
+      },
+      "connection": {
+        "placement": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 0
+        },
+        "swap": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        },
+        "blue": {
+          "wins": 6,
+          "games": 6,
+          "swaps": 6
+        },
+        "free_choice": {
+          "wins": 3,
+          "games": 6,
+          "swaps": 6
+        }
+      }
+    }
+  }
+}
