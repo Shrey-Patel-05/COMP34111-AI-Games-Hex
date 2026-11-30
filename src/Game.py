@@ -3,6 +3,7 @@ import logging
 import os
 import sys
 import traceback
+from dataclasses import dataclass
 from time import perf_counter_ns as time
 from typing import TextIO
 
@@ -18,6 +19,17 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(
     format="[%(levelname)s]-%(asctime)s - %(message)s", level=logging.INFO
 )
+
+
+@dataclass(frozen=True)
+class StartingPosition:
+    """A validated post-opening position for a local continuation."""
+
+    board: Board
+    turns_played: int
+    to_move: Colour
+    has_swapped: bool
+    last_move: Move
 
 
 def format_result(
@@ -70,6 +82,8 @@ class Game:
         verbose: bool = False,
         silent: bool = False,
         time_limit: bool = True,
+        *,
+        starting_position: StartingPosition | None = None,
     ):
         """time_limit=False: do not end the game when a player uses more than
         MAXIMUM_TIME (debug mode); the time is still measured."""
@@ -79,6 +93,7 @@ class Game:
         self.current_player = Colour.RED  # current player
         self._start_time = time()  # used to calculate time elapsed
         self.has_swapped = False  # pie rule
+        self._last_move = None
         self.player1 = player1
         self.player2 = player2
 
@@ -86,6 +101,14 @@ class Game:
             Colour.RED: self.player1,
             Colour.BLUE: self.player2,
         }
+        if starting_position is not None:
+            if starting_position.board.size != board_size or starting_position.turns_played < 3:
+                raise ValueError("A continuation requires a matching board after the swap turn")
+            self._board = copy.deepcopy(starting_position.board)
+            self._turn = starting_position.turns_played
+            self.current_player = starting_position.to_move
+            self.has_swapped = starting_position.has_swapped
+            self._last_move = starting_position.last_move
         # logger.setLevel(logging.DEBUG)
 
         if verbose:
@@ -95,7 +118,8 @@ class Game:
             logger.setLevel(logging.CRITICAL)
             logDest = os.devnull
 
-        if logDest != sys.stderr:
+        self._owns_log = isinstance(logDest, (str, os.PathLike))
+        if self._owns_log:
             # line buffered, so the log on disk is complete up to the last
             # move even if the game hangs or the process is killed
             self.logDest = open(logDest, "w", buffering=1)
@@ -126,7 +150,7 @@ class Game:
             for p in (self.player1, self.player2):
                 if isinstance(p.agent, AgentProxy):
                     p.agent.close()
-            if self.logDest != sys.stderr:
+            if self._owns_log:
                 self.logDest.close()
 
     def _play(self) -> dict[str, str]:
@@ -142,7 +166,7 @@ class Game:
         fails to connect.
         """
         endState = EndState.WIN
-        opponentMove = None
+        opponentMove = self._last_move
 
         while True:
             self._turn += 1
