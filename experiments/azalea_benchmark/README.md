@@ -18,7 +18,13 @@ The engine and both agents share one pinned logical CPU. Torch and numerical lib
 From the repository root, with the coursework container `hex` running and mounting this checkout, prepare a separate runtime once.
 
 ```sh
-docker exec hex python3 -m venv --system-site-packages .cache/hex-experiment/azalea-runtime/venv
+docker exec hex python3 -m venv .cache/hex-experiment/azalea-runtime/venv
+docker exec hex sh -ec '
+  azalea_python=.cache/hex-experiment/azalea-runtime/venv/bin/python
+  coursework_site=$(python3 -c "import sysconfig; print(sysconfig.get_path(\"purelib\"))")
+  azalea_site=$($azalea_python -c "import sysconfig; print(sysconfig.get_path(\"purelib\"))")
+  printf "%s\n" "$coursework_site" > "$azalea_site/coursework.pth"
+'
 docker exec hex .cache/hex-experiment/azalea-runtime/venv/bin/python -m pip install \
   -r experiments/azalea_benchmark/requirements.txt
 docker exec hex python3 -m experiments.azalea_benchmark.prepare
