@@ -44,6 +44,23 @@ def edge_distances(graph: dict[int, set[int]], contacts: set[int]) -> dict[int, 
     return distance
 
 
+def board_potential(position: Position, colour: Colour, moves: list[int], cap: int) -> tuple[int, int]:
+    """Return the capped two-distance potential and the count attaining its finite minimum."""
+    graph = _empty_graph(position, colour, moves)
+    first, second = (edge_distances(graph, position.edge_contacts(edge, colour))
+                     for edge in position.edges[colour])
+    best, mobility = float("inf"), 0
+    for cell, distance in first.items():
+        if cell not in second:
+            continue
+        potential = distance + second[cell]
+        if potential < best:
+            best, mobility = potential, 1
+        elif potential == best:
+            mobility += 1
+    return min(best, cap), mobility
+
+
 def two_distance_scores(position: Position, moves: list[int]) -> dict[int, int]:
     """Higher is better. Sum both colours' two-edge potentials with a finite cap."""
     scores = dict.fromkeys(moves, 0)

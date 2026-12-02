@@ -37,6 +37,12 @@ class DisagreementAgent(AlphaBetaAgent):
     ) -> tuple[list[int], int]:
         return self._shortlist(candidates, scores, two_scores), candidates[0]
 
+    def _extension_score(self, score: int | float) -> int | float:
+        return score
+
+    def _search_root_candidate(self, position, cell, depth, alpha, beta):
+        return self._search_move(position, cell, self.colour, depth, alpha, beta)
+
     def _choose_move(self, position: Position, candidates: list[int], scores: dict[int, int]) -> int:
         self.last_search = {"shallow": 0, "eligible": 0, "extended": 0, "changed": False}
         fallback = candidates[0]
@@ -51,7 +57,7 @@ class DisagreementAgent(AlphaBetaAgent):
         try:
             self.deadline -= self.MOVE_TIME_SECONDS * (1 - self.SHALLOW_FRACTION)
             for cell in shortlist:
-                shallow_scores[cell] = self._search_move(position, cell, self.colour, 2, -bound, bound)
+                shallow_scores[cell] = self._search_root_candidate(position, cell, 2, -bound, bound)
         except SearchTimeout:
             pass
         finally:
@@ -61,9 +67,9 @@ class DisagreementAgent(AlphaBetaAgent):
         self.last_search["shallow"] = len(shallow_scores)
         if len(shallow_scores) < 2 or len(candidates) < 3:
             return incumbent
-        best_shallow = shallow_scores[incumbent]
+        best_shallow = self._extension_score(shallow_scores[incumbent])
         contenders = [cell for cell, score in shallow_scores.items()
-                      if cell != incumbent and best_shallow - score <= self.MAX_SHALLOW_GAP]
+                      if cell != incumbent and best_shallow - self._extension_score(score) <= self.MAX_SHALLOW_GAP]
         self.last_search["eligible"] = len(contenders)
         if self.USE_DISAGREEMENT:
             first_ranks, second_ranks = average_ranks(scores), average_ranks(two_scores)
@@ -75,9 +81,9 @@ class DisagreementAgent(AlphaBetaAgent):
 
         if contenders:
             try:
-                best_deep = self._search_move(position, incumbent, self.colour, 3, -bound, bound)
+                best_deep = self._search_root_candidate(position, incumbent, 3, -bound, bound)
                 for cell in contenders:
-                    score = self._search_move(position, cell, self.colour, 3, best_deep, bound)
+                    score = self._search_root_candidate(position, cell, 3, best_deep, bound)
                     self.last_search["extended"] += 1
                     if score > best_deep:
                         incumbent, best_deep = cell, score

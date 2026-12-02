@@ -47,6 +47,7 @@ class BenchmarkProxy(AgentProxy):
         self.move_deadline = None
         self.moves_wall_ns = []
         self.moves_cpu_ns = []
+        self.played_moves = []
         super().__init__(*args, **kwargs)
 
     def _read_message(self, deadline):
@@ -63,18 +64,21 @@ class BenchmarkProxy(AgentProxy):
         before_cpu, before_wall = self._cpu_ns(), self.used_s
         self.move_deadline = perf_counter() + MOVE_LIMIT
         try:
-            return super().make_move(turn, board, opp_move)
+            move = super().make_move(turn, board, opp_move)
+            if move is not None:
+                self.played_moves.append({"turn": turn, "cell": move.x * board.size + move.y})
+            return move
         finally:
             self.move_deadline = None
             self.moves_wall_ns.append(round((self.used_s - before_wall) * 1e9))
             self.moves_cpu_ns.append(self._cpu_ns() - before_cpu)
 
 
-def play(sample, seats, seeds):
+def play(sample, seats, seeds, *, agents=AGENTS):
     with ExitStack() as stack:
         proxies = {}
         for colour, agent_name, seed in zip(Colour, seats, seeds, strict=True):
-            agent = AGENTS[agent_name]
+            agent = agents[agent_name]
             proxy = BenchmarkProxy(f"{agent.__module__} {agent.__name__}", colour, seed=seed)
             stack.callback(proxy.close)
             proxies[agent_name] = proxy
@@ -89,6 +93,7 @@ def play(sample, seats, seeds):
     return {"winner": outcome["winner"], "end": end,
             "moves_wall_ns": {name: proxy.moves_wall_ns for name, proxy in proxies.items()},
             "moves_cpu_ns": {name: proxy.moves_cpu_ns for name, proxy in proxies.items()},
+            "played_moves": {name: proxy.played_moves for name, proxy in proxies.items()},
             "startup_seconds": {name: proxy.startup_s for name, proxy in proxies.items()}}
 
 

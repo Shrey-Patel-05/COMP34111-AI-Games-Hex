@@ -71,6 +71,9 @@ class AlphaBetaAgent(AgentBase):
         finally:
             position.cells[cell] = None
 
+    def _evaluate_leaf(self, position: Position, colour: Colour) -> int | float:
+        return position.evaluate(colour)
+
     def _negamax(
         self, position: Position, previous: Colour, last_cell: int, depth: int, alpha: int, beta: int
     ) -> int:
@@ -80,7 +83,7 @@ class AlphaBetaAgent(AgentBase):
             return -position.win_score
         colour = Colour.opposite(previous)
         if depth == 0:
-            return position.evaluate(colour)
+            return self._evaluate_leaf(position, colour)
 
         wins = position.winning_moves(colour)
         if wins:

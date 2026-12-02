@@ -26,6 +26,8 @@ class HybridRankingAgent(CombinedRankingAgent):
         opponent = Colour.opposite(self.colour)
         if position.shortest_path(opponent) <= 2:
             shortlist = self._screen_forks(position, opponent, shortlist, candidates)
+        else:
+            shortlist = self._offer_root_slot(position, shortlist, candidates)
         shortlist = self._learned_order(position, shortlist)
         return shortlist, shortlist[0]
 
@@ -49,7 +51,7 @@ class HybridRankingAgent(CombinedRankingAgent):
                 finally:
                     position.cells[reply] = None
             if not forks:
-                return shortlist
+                return self._offer_root_slot(position, shortlist, candidates)
 
             def survives(cell: int) -> bool:
                 if perf_counter() >= deadline:
@@ -73,7 +75,7 @@ class HybridRankingAgent(CombinedRankingAgent):
                 if survives(cell):
                     safe.append(cell)
             if safe:
-                return safe
+                return self._offer_root_slot(position, safe, candidates, survives)
 
             tactical_cells = set(forks).union(*forks.values())
             remaining = [cell for cell in candidates if cell not in shortlist]
@@ -83,9 +85,14 @@ class HybridRankingAgent(CombinedRankingAgent):
                     safe.append(cell)
                     if len(safe) == len(shortlist):
                         break
+            if safe:
+                return self._offer_root_slot(position, safe, candidates, survives)
         except SearchTimeout:
             pass
         return safe or shortlist
+
+    def _offer_root_slot(self, position, shortlist, candidates, survives=None):
+        return shortlist
 
     def _learned_order(self, position: Position, shortlist: list[int]) -> list[int]:
         if len(shortlist) < 2:

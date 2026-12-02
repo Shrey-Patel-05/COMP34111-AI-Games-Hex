@@ -58,6 +58,7 @@ class PretrainedAzaleaAgent(AgentBase):
             start = perf_counter()
             self._batch()
             self.batch_seconds = perf_counter() - start
+        self.initial_batch_seconds = self.batch_seconds
         self.policy.tree.reset()
 
     def _batch(self):
@@ -88,7 +89,7 @@ class PretrainedAzaleaAgent(AgentBase):
         self.game.impl.winner = 0
         self.policy.tree.reset()
 
-    def make_move(self, turn, board, opp_move):
+    def _search_position(self, turn, board, opp_move):
         if turn <= 2 or board.size != self.policy.board_size:
             raise ValueError("Azalea benchmark requires 11×11 positions after the pie rule")
         deadline = perf_counter() + self.MOVE_TIME_SECONDS
@@ -102,8 +103,22 @@ class PretrainedAzaleaAgent(AgentBase):
                 self._batch()
                 self.batch_seconds = max(.9 * self.batch_seconds, perf_counter() - start)
         stats = tree.root.move_stats
+        return self.game.state.legal_moves, stats
+
+    def rank_position(self, turn, board, top, seed):
+        """Search the supplied position from a fresh tree and report ranked moves."""
+        self.policy.seed(seed)
+        self.batch_seconds = self.initial_batch_seconds
+        cells, stats = self._search_position(turn, board, None)
         ranking = stats.num_visits if stats.num_visits.any() else stats.prior_prob
-        cell = int(self.game.state.legal_moves[int(self.np.argmax(ranking))])
+        indices = self.np.argsort(-ranking, kind="stable")[:top]
+        return [{"cell": int(cells[i]) - 1, "visits": int(stats.num_visits[i]),
+                 "prior": float(stats.prior_prob[i])} for i in indices if ranking[i] > 0]
+
+    def make_move(self, turn, board, opp_move):
+        cells, stats = self._search_position(turn, board, opp_move)
+        ranking = stats.num_visits if stats.num_visits.any() else stats.prior_prob
+        cell = int(cells[int(self.np.argmax(ranking))])
         self._advance(cell)
         self.previous_board = self.game.state.board
         return Move(*divmod(cell - 1, board.size))
