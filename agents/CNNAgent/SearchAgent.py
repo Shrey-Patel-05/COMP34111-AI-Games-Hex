@@ -4,8 +4,11 @@ import torch
 
 from agents.CNNAgent.CNNAgent import CNN11LinearAgent, afterstates
 from agents.QLearningAgent.QLearningAgent import (
-    BLUE, RED, QLearningAgent, distances, geometry, greedy, legal_actions,
+    BLUE, RED, QLearningAgent, afterstate, distances, geometry, legal_actions, score,
 )
+
+WIN = 2.0
+LOSS = -2.0
 
 
 def played(cells, size, side, action):
@@ -52,8 +55,20 @@ def tactical_candidates(model, cells, size, side, turn):
     return [], candidates
 
 
+def best_response_value(model, cells, size, side, turn):
+    wins, responses = tactical_candidates(model, cells, size, side, turn)
+    if wins:
+        return WIN
+    for response, value in responses:
+        if not winning_moves(played(cells, size, side, response), size, -side):
+            return value
+    return LOSS
+
+
 @torch.inference_mode()
-def search(model, weights, cells, size, side, turn, width=6):
+def search(model, weights, cells, size, side, turn, width=6, reply_width=3):
+    if width < 1 or reply_width < 1:
+        raise ValueError("Search widths must be positive")
     wins, candidates = tactical_candidates(model, cells, size, side, turn)
     if wins:
         return wins[0]
@@ -61,25 +76,27 @@ def search(model, weights, cells, size, side, turn, width=6):
     best_action = candidates[0][0]
     best_value = float("-inf")
     shortlist = candidates[:width]
-    shortlist.extend(item for item in candidates[width:] if item[0] == -1)
-    for action, value in shortlist:
+    for item in candidates[width:]:
+        if item[0] == -1:
+            shortlist[-1] = item
+            break
+    for action, _ in shortlist:
         position = played(cells, size, side, action)
         if winning_moves(position, size, -side):
-            continuation = -2.0
+            # A winning reply anywhere in the legal moves settles the branch.
+            continuation = LOSS
         else:
             replies = legal_actions(position, size, turn + 1)
-            reply, _, _ = greedy(position, size, -side, replies, weights)
-            position = played(position, size, -side, reply)
-            wins, responses = tactical_candidates(model, position, size, side, turn + 2)
-            if wins:
-                continuation = 2.0
-            else:
-                response, continuation = responses[0]
-                if winning_moves(played(position, size, side, response), size, -side):
-                    continuation = -2.0
-        score = continuation + 0.05 * value
-        if score > best_value:
-            best_action, best_value = action, score
+            replies.sort(
+                key=lambda reply: score(weights, afterstate(position, size, -side, reply)),
+                reverse=True,
+            )
+            continuation = min(
+                best_response_value(model, played(position, size, -side, reply), size, side, turn + 2)
+                for reply in replies[:reply_width]
+            )
+        if continuation > best_value:
+            best_action, best_value = action, continuation
     return best_action
 
 

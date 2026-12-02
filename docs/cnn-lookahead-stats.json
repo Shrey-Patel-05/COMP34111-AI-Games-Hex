@@ -1,0 +1,2595 @@
+{
+  "checkpoint": "weights_11x11_replay.pt",
+  "opening_seed": 46,
+  "board_size": 11,
+  "matches": [
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": null,
+      "tactical": {
+        "won": false,
+        "first_move": [
+          10,
+          7
+        ],
+        "moves": 24,
+        "move_seconds": 1.003155
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          9,
+          9
+        ],
+        "moves": 13,
+        "move_seconds": 6.226031
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": null,
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          0
+        ],
+        "moves": 11,
+        "move_seconds": 0.201596
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          0
+        ],
+        "moves": 21,
+        "move_seconds": 10.413921
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": null,
+      "tactical": {
+        "won": false,
+        "first_move": [
+          10,
+          7
+        ],
+        "moves": 21,
+        "move_seconds": 0.794012
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          9,
+          9
+        ],
+        "moves": 17,
+        "move_seconds": 7.544984
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": null,
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 10,
+        "move_seconds": 0.205751
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 21,
+        "move_seconds": 10.202652
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        5,
+        5
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          5,
+          5
+        ],
+        "moves": 16,
+        "move_seconds": 0.563219
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          5,
+          5
+        ],
+        "moves": 14,
+        "move_seconds": 6.78318
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        5,
+        5
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          5,
+          5
+        ],
+        "moves": 16,
+        "move_seconds": 0.088772
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          5,
+          5
+        ],
+        "moves": 11,
+        "move_seconds": 8.812862
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        5,
+        5
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          5,
+          5
+        ],
+        "moves": 21,
+        "move_seconds": 0.366433
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          5,
+          5
+        ],
+        "moves": 15,
+        "move_seconds": 11.080331
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        5,
+        5
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          5,
+          5
+        ],
+        "moves": 21,
+        "move_seconds": 0.410357
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          5,
+          5
+        ],
+        "moves": 18,
+        "move_seconds": 13.253096
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        2,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          2,
+          8
+        ],
+        "moves": 24,
+        "move_seconds": 0.557869
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          2,
+          8
+        ],
+        "moves": 25,
+        "move_seconds": 15.692203
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        2,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          2,
+          8
+        ],
+        "moves": 24,
+        "move_seconds": 0.480299
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          2,
+          8
+        ],
+        "moves": 25,
+        "move_seconds": 15.745244
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        2,
+        8
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          2,
+          8
+        ],
+        "moves": 12,
+        "move_seconds": 0.201092
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          2,
+          8
+        ],
+        "moves": 22,
+        "move_seconds": 14.126931
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        2,
+        8
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          2,
+          8
+        ],
+        "moves": 12,
+        "move_seconds": 0.213172
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          2,
+          8
+        ],
+        "moves": 22,
+        "move_seconds": 15.026885
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        8,
+        2
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          8,
+          2
+        ],
+        "moves": 25,
+        "move_seconds": 0.564753
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          8,
+          2
+        ],
+        "moves": 14,
+        "move_seconds": 9.51163
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        8,
+        2
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          8,
+          2
+        ],
+        "moves": 23,
+        "move_seconds": 1.204846
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          8,
+          2
+        ],
+        "moves": 19,
+        "move_seconds": 13.092307
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        8,
+        2
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          8,
+          2
+        ],
+        "moves": 26,
+        "move_seconds": 0.396958
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          8,
+          2
+        ],
+        "moves": 17,
+        "move_seconds": 11.604302
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        8,
+        2
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          8,
+          2
+        ],
+        "moves": 11,
+        "move_seconds": 0.168805
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          8,
+          2
+        ],
+        "moves": 11,
+        "move_seconds": 8.02005
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        0,
+        5
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          5
+        ],
+        "moves": 26,
+        "move_seconds": 0.38144
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          5
+        ],
+        "moves": 19,
+        "move_seconds": 13.342012
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        0,
+        5
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          5
+        ],
+        "moves": 26,
+        "move_seconds": 0.484469
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          5
+        ],
+        "moves": 19,
+        "move_seconds": 13.963151
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        0,
+        5
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          5
+        ],
+        "moves": 24,
+        "move_seconds": 0.4807
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          5
+        ],
+        "moves": 15,
+        "move_seconds": 10.082823
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        0,
+        5
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          5
+        ],
+        "moves": 24,
+        "move_seconds": 0.406333
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          5
+        ],
+        "moves": 15,
+        "move_seconds": 9.559955
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        4,
+        7
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          4,
+          7
+        ],
+        "moves": 12,
+        "move_seconds": 0.24473
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          4,
+          7
+        ],
+        "moves": 11,
+        "move_seconds": 7.90495
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        4,
+        7
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          4,
+          7
+        ],
+        "moves": 12,
+        "move_seconds": 0.194346
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          4,
+          7
+        ],
+        "moves": 11,
+        "move_seconds": 3.006877
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        4,
+        7
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          4,
+          7
+        ],
+        "moves": 11,
+        "move_seconds": 0.081353
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          4,
+          7
+        ],
+        "moves": 13,
+        "move_seconds": 3.707043
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        4,
+        7
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          4,
+          7
+        ],
+        "moves": 21,
+        "move_seconds": 0.128467
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          4,
+          7
+        ],
+        "moves": 13,
+        "move_seconds": 5.118068
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        10,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          10,
+          8
+        ],
+        "moves": 13,
+        "move_seconds": 0.059754
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          10,
+          8
+        ],
+        "moves": 12,
+        "move_seconds": 3.777263
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        10,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          10,
+          8
+        ],
+        "moves": 13,
+        "move_seconds": 0.062354
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          10,
+          8
+        ],
+        "moves": 12,
+        "move_seconds": 4.438589
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        10,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          10,
+          8
+        ],
+        "moves": 16,
+        "move_seconds": 0.076289
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          10,
+          8
+        ],
+        "moves": 16,
+        "move_seconds": 5.414809
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        10,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          10,
+          8
+        ],
+        "moves": 16,
+        "move_seconds": 0.272282
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          10,
+          8
+        ],
+        "moves": 16,
+        "move_seconds": 3.611475
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        0,
+        10
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 14,
+        "move_seconds": 0.198379
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 23,
+        "move_seconds": 4.746481
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        0,
+        10
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 14,
+        "move_seconds": 0.109428
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 23,
+        "move_seconds": 4.777123
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        0,
+        10
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 10,
+        "move_seconds": 0.075665
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 21,
+        "move_seconds": 4.717791
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        0,
+        10
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 10,
+        "move_seconds": 0.04987
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          10
+        ],
+        "moves": 21,
+        "move_seconds": 4.432717
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        4,
+        10
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          4,
+          10
+        ],
+        "moves": 16,
+        "move_seconds": 0.072103
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          4,
+          10
+        ],
+        "moves": 13,
+        "move_seconds": 2.931616
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        4,
+        10
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          4,
+          10
+        ],
+        "moves": 16,
+        "move_seconds": 0.076725
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          4,
+          10
+        ],
+        "moves": 13,
+        "move_seconds": 3.069237
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        4,
+        10
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          4,
+          10
+        ],
+        "moves": 10,
+        "move_seconds": 0.175222
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          4,
+          10
+        ],
+        "moves": 10,
+        "move_seconds": 2.307128
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        4,
+        10
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          4,
+          10
+        ],
+        "moves": 19,
+        "move_seconds": 0.09023
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          4,
+          10
+        ],
+        "moves": 26,
+        "move_seconds": 6.474528
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        0,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          6
+        ],
+        "moves": 28,
+        "move_seconds": 0.178115
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          6
+        ],
+        "moves": 26,
+        "move_seconds": 9.050703
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        0,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          6
+        ],
+        "moves": 28,
+        "move_seconds": 0.173564
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          6
+        ],
+        "moves": 16,
+        "move_seconds": 5.042052
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        0,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          6
+        ],
+        "moves": 19,
+        "move_seconds": 0.096041
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          6
+        ],
+        "moves": 15,
+        "move_seconds": 4.82143
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        0,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          6
+        ],
+        "moves": 19,
+        "move_seconds": 0.098529
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          0,
+          6
+        ],
+        "moves": 17,
+        "move_seconds": 7.113769
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        7,
+        2
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          2
+        ],
+        "moves": 32,
+        "move_seconds": 0.457148
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          2
+        ],
+        "moves": 17,
+        "move_seconds": 12.375335
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        7,
+        2
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          2
+        ],
+        "moves": 23,
+        "move_seconds": 0.486625
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          2
+        ],
+        "moves": 16,
+        "move_seconds": 11.038488
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        7,
+        2
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          2
+        ],
+        "moves": 28,
+        "move_seconds": 0.542138
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          2
+        ],
+        "moves": 28,
+        "move_seconds": 17.403739
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        7,
+        2
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          7,
+          2
+        ],
+        "moves": 12,
+        "move_seconds": 0.208767
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          2
+        ],
+        "moves": 18,
+        "move_seconds": 11.941379
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        10,
+        5
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          10,
+          5
+        ],
+        "moves": 24,
+        "move_seconds": 0.379688
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          10,
+          5
+        ],
+        "moves": 22,
+        "move_seconds": 14.826664
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        10,
+        5
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          10,
+          5
+        ],
+        "moves": 24,
+        "move_seconds": 0.398219
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          10,
+          5
+        ],
+        "moves": 22,
+        "move_seconds": 10.468466
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        10,
+        5
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          10,
+          5
+        ],
+        "moves": 10,
+        "move_seconds": 0.176521
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          10,
+          5
+        ],
+        "moves": 14,
+        "move_seconds": 9.541567
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        10,
+        5
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          10,
+          5
+        ],
+        "moves": 10,
+        "move_seconds": 0.193027
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          10,
+          5
+        ],
+        "moves": 14,
+        "move_seconds": 7.769454
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        2,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          2,
+          9
+        ],
+        "moves": 30,
+        "move_seconds": 0.518392
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          2,
+          9
+        ],
+        "moves": 15,
+        "move_seconds": 6.023385
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        2,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          2,
+          9
+        ],
+        "moves": 30,
+        "move_seconds": 0.534149
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          2,
+          9
+        ],
+        "moves": 15,
+        "move_seconds": 5.912942
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        2,
+        9
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          2,
+          9
+        ],
+        "moves": 18,
+        "move_seconds": 0.126477
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          2,
+          9
+        ],
+        "moves": 21,
+        "move_seconds": 9.512899
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        2,
+        9
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          2,
+          9
+        ],
+        "moves": 18,
+        "move_seconds": 0.092512
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          2,
+          9
+        ],
+        "moves": 21,
+        "move_seconds": 9.27722
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        7,
+        8
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          7,
+          8
+        ],
+        "moves": 20,
+        "move_seconds": 0.269033
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          8
+        ],
+        "moves": 11,
+        "move_seconds": 6.225366
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        7,
+        8
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          7,
+          8
+        ],
+        "moves": 20,
+        "move_seconds": 0.352453
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          8
+        ],
+        "moves": 11,
+        "move_seconds": 4.351784
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        7,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          8
+        ],
+        "moves": 14,
+        "move_seconds": 0.249073
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          8
+        ],
+        "moves": 15,
+        "move_seconds": 4.66169
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        7,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          8
+        ],
+        "moves": 14,
+        "move_seconds": 0.070408
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          8
+        ],
+        "moves": 15,
+        "move_seconds": 3.412502
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        6,
+        4
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          6,
+          4
+        ],
+        "moves": 25,
+        "move_seconds": 0.116661
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          6,
+          4
+        ],
+        "moves": 17,
+        "move_seconds": 4.043763
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        6,
+        4
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          6,
+          4
+        ],
+        "moves": 17,
+        "move_seconds": 0.087961
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          6,
+          4
+        ],
+        "moves": 24,
+        "move_seconds": 5.081952
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        6,
+        4
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          6,
+          4
+        ],
+        "moves": 22,
+        "move_seconds": 0.105735
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          6,
+          4
+        ],
+        "moves": 19,
+        "move_seconds": 3.941248
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        6,
+        4
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          6,
+          4
+        ],
+        "moves": 22,
+        "move_seconds": 0.108014
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          6,
+          4
+        ],
+        "moves": 17,
+        "move_seconds": 3.835605
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        1,
+        9
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          1,
+          9
+        ],
+        "moves": 27,
+        "move_seconds": 0.122056
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          1,
+          9
+        ],
+        "moves": 14,
+        "move_seconds": 3.18767
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        1,
+        9
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          1,
+          9
+        ],
+        "moves": 27,
+        "move_seconds": 0.124058
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          1,
+          9
+        ],
+        "moves": 14,
+        "move_seconds": 3.226976
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        1,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          1,
+          9
+        ],
+        "moves": 17,
+        "move_seconds": 0.081312
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          1,
+          9
+        ],
+        "moves": 20,
+        "move_seconds": 4.514917
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        1,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          1,
+          9
+        ],
+        "moves": 17,
+        "move_seconds": 0.07711
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          1,
+          9
+        ],
+        "moves": 20,
+        "move_seconds": 4.282691
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        7,
+        1
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          1
+        ],
+        "moves": 31,
+        "move_seconds": 0.213769
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          1
+        ],
+        "moves": 23,
+        "move_seconds": 6.30039
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        7,
+        1
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          1
+        ],
+        "moves": 17,
+        "move_seconds": 0.095094
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          1
+        ],
+        "moves": 12,
+        "move_seconds": 2.729337
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        7,
+        1
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          1
+        ],
+        "moves": 32,
+        "move_seconds": 0.157833
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          1
+        ],
+        "moves": 25,
+        "move_seconds": 14.003446
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        7,
+        1
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          7,
+          1
+        ],
+        "moves": 12,
+        "move_seconds": 0.350603
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          1
+        ],
+        "moves": 17,
+        "move_seconds": 13.262686
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        6,
+        6
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          6,
+          6
+        ],
+        "moves": 13,
+        "move_seconds": 0.11317
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          6,
+          6
+        ],
+        "moves": 13,
+        "move_seconds": 9.405048
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        6,
+        6
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          6,
+          6
+        ],
+        "moves": 13,
+        "move_seconds": 0.105463
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          6,
+          6
+        ],
+        "moves": 11,
+        "move_seconds": 8.270021
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        6,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          6,
+          6
+        ],
+        "moves": 15,
+        "move_seconds": 0.250904
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          6,
+          6
+        ],
+        "moves": 16,
+        "move_seconds": 11.413373
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        6,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          6,
+          6
+        ],
+        "moves": 15,
+        "move_seconds": 0.254919
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          6,
+          6
+        ],
+        "moves": 11,
+        "move_seconds": 8.300112
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        9,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          9,
+          8
+        ],
+        "moves": 12,
+        "move_seconds": 0.206998
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          9,
+          8
+        ],
+        "moves": 15,
+        "move_seconds": 10.82165
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        9,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          9,
+          8
+        ],
+        "moves": 12,
+        "move_seconds": 0.206387
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          9,
+          8
+        ],
+        "moves": 15,
+        "move_seconds": 11.306258
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        9,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          9,
+          8
+        ],
+        "moves": 19,
+        "move_seconds": 0.284907
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          9,
+          8
+        ],
+        "moves": 24,
+        "move_seconds": 13.084246
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        9,
+        8
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          9,
+          8
+        ],
+        "moves": 19,
+        "move_seconds": 0.315262
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          9,
+          8
+        ],
+        "moves": 24,
+        "move_seconds": 11.485088
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        0,
+        4
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          4
+        ],
+        "moves": 23,
+        "move_seconds": 0.368053
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          4
+        ],
+        "moves": 21,
+        "move_seconds": 8.494635
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        0,
+        4
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          4
+        ],
+        "moves": 23,
+        "move_seconds": 0.367915
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          4
+        ],
+        "moves": 21,
+        "move_seconds": 6.559893
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        0,
+        4
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          4
+        ],
+        "moves": 22,
+        "move_seconds": 0.240988
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          4
+        ],
+        "moves": 16,
+        "move_seconds": 4.188485
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        0,
+        4
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          4
+        ],
+        "moves": 22,
+        "move_seconds": 0.10545
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          4
+        ],
+        "moves": 16,
+        "move_seconds": 9.84113
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        0,
+        3
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          3
+        ],
+        "moves": 19,
+        "move_seconds": 0.087623
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          3
+        ],
+        "moves": 19,
+        "move_seconds": 11.044369
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        0,
+        3
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          3
+        ],
+        "moves": 19,
+        "move_seconds": 0.08685
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          3
+        ],
+        "moves": 19,
+        "move_seconds": 12.263831
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        0,
+        3
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          3
+        ],
+        "moves": 22,
+        "move_seconds": 0.352134
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          0,
+          3
+        ],
+        "moves": 15,
+        "move_seconds": 9.57299
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        0,
+        3
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          0,
+          3
+        ],
+        "moves": 22,
+        "move_seconds": 0.374408
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          0,
+          3
+        ],
+        "moves": 15,
+        "move_seconds": 9.611274
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        0,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          9
+        ],
+        "moves": 15,
+        "move_seconds": 0.243863
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          9
+        ],
+        "moves": 14,
+        "move_seconds": 4.390794
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        0,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          9
+        ],
+        "moves": 15,
+        "move_seconds": 0.233934
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          9
+        ],
+        "moves": 14,
+        "move_seconds": 3.376592
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        0,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          9
+        ],
+        "moves": 18,
+        "move_seconds": 0.084675
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          9
+        ],
+        "moves": 22,
+        "move_seconds": 4.533234
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        0,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          0,
+          9
+        ],
+        "moves": 18,
+        "move_seconds": 0.080396
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          0,
+          9
+        ],
+        "moves": 22,
+        "move_seconds": 4.581327
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        9,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          9,
+          6
+        ],
+        "moves": 24,
+        "move_seconds": 0.116167
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          9,
+          6
+        ],
+        "moves": 11,
+        "move_seconds": 2.537408
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        9,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          9,
+          6
+        ],
+        "moves": 24,
+        "move_seconds": 0.111459
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          9,
+          6
+        ],
+        "moves": 11,
+        "move_seconds": 3.759442
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        9,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          9,
+          6
+        ],
+        "moves": 10,
+        "move_seconds": 0.051442
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          9,
+          6
+        ],
+        "moves": 11,
+        "move_seconds": 2.929318
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        9,
+        6
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          9,
+          6
+        ],
+        "moves": 10,
+        "move_seconds": 0.051759
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          9,
+          6
+        ],
+        "moves": 11,
+        "move_seconds": 4.399949
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        3,
+        9
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          3,
+          9
+        ],
+        "moves": 31,
+        "move_seconds": 0.343033
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          3,
+          9
+        ],
+        "moves": 15,
+        "move_seconds": 9.818434
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        3,
+        9
+      ],
+      "tactical": {
+        "won": false,
+        "first_move": [
+          3,
+          9
+        ],
+        "moves": 31,
+        "move_seconds": 0.499493
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          3,
+          9
+        ],
+        "moves": 15,
+        "move_seconds": 9.000143
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        3,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          3,
+          9
+        ],
+        "moves": 13,
+        "move_seconds": 0.199501
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          3,
+          9
+        ],
+        "moves": 11,
+        "move_seconds": 7.839287
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        3,
+        9
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          3,
+          9
+        ],
+        "moves": 13,
+        "move_seconds": 0.209999
+      },
+      "search": {
+        "won": false,
+        "first_move": [
+          3,
+          9
+        ],
+        "moves": 11,
+        "move_seconds": 7.645927
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Red",
+      "opening": [
+        7,
+        7
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          7
+        ],
+        "moves": 20,
+        "move_seconds": 0.313894
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          7
+        ],
+        "moves": 13,
+        "move_seconds": 6.681503
+      }
+    },
+    {
+      "opponent": "linear_q",
+      "colour": "Blue",
+      "opening": [
+        7,
+        7
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          7
+        ],
+        "moves": 20,
+        "move_seconds": 0.114448
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          7
+        ],
+        "moves": 13,
+        "move_seconds": 3.005458
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Red",
+      "opening": [
+        7,
+        7
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          7
+        ],
+        "moves": 11,
+        "move_seconds": 0.052478
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          7
+        ],
+        "moves": 12,
+        "move_seconds": 2.768165
+      }
+    },
+    {
+      "opponent": "heuristic",
+      "colour": "Blue",
+      "opening": [
+        7,
+        7
+      ],
+      "tactical": {
+        "won": true,
+        "first_move": [
+          7,
+          7
+        ],
+        "moves": 11,
+        "move_seconds": 0.050656
+      },
+      "search": {
+        "won": true,
+        "first_move": [
+          7,
+          7
+        ],
+        "moves": 12,
+        "move_seconds": 3.03871
+      }
+    }
+  ]
+}

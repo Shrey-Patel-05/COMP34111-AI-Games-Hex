@@ -184,8 +184,9 @@ python3 train_hex_cnn.py --size 11 --episodes 400 --seed 44 --alpha 0.0003 --eva
 python3 Hex.py -p1 "agents.CNNAgent.CNNAgent CNN11LinearAgent" -p2 "agents.QLearningAgent.QLearningAgent QLearningAgent" --seed 44
 ```
 
-`CNN11SearchAgent` checks immediate wins and blocks, then evaluates the
-linear agent's predicted reply to each shortlisted move. `CNN11ReplayAgent`
+`CNN11SearchAgent` checks immediate wins and blocks, then evaluates up to
+six candidate moves against the linear model's top three replies. It picks
+the move with the best worst-case continuation. `CNN11ReplayAgent`
 uses the same search with weights updated on replayed positions and
 alternative continuations. Reproduce the training and opening benchmark with
 `python3 train_hex_replay.py`.
