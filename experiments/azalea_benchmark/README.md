@@ -70,3 +70,20 @@ docker exec hex .cache/hex-experiment/azalea-runtime/venv/bin/python \
 ```
 
 The benchmark records actual moves in `played_moves`. The hybrid search log records the board, shortlist, completed root scores, and any inserted Q candidate. Development records include `azalea_ranked` with each suggested move's visits, prior and status relative to the hybrid search. Depth-three scores can include alpha-beta bounds. Cell indices are zero-based and use row-major order. The final games use the same telemetry, and the separate Azalea audit runs on the development games.
+
+## CNN and deeper-search audits
+
+Run the following from the repository root inside the prepared Linux coursework environment, using its Azalea Python environment. The CNN matchup uses the selected `frozen.json`. The ranking audit also reads the development traces produced by `q_slot_experiment`.
+
+```sh
+azalea_python=.cache/hex-experiment/azalea-runtime/venv/bin/python
+$azalea_python -m experiments.azalea_benchmark.cnn_replay_benchmark
+$azalea_python -m experiments.azalea_benchmark.cnn_gap_audit label
+$azalea_python -m experiments.azalea_benchmark.cnn_gap_audit evaluate --shards 1
+$azalea_python -m experiments.azalea_benchmark.cnn_gap_match
+$azalea_python -m experiments.azalea_benchmark.cnn_gap_match --summarize
+$azalea_python -m experiments.azalea_benchmark.deep_gap_audit --label-shards 1
+$azalea_python -m experiments.azalea_benchmark.deep_gap_audit --label-shards 1 --summarize
+```
+
+The deeper audit compares omitted candidates to the entire shortlist with fixed Azalea work on the original board and a 180° rotation. In the historical audit of CNN replay search at `c66e773`, 15 of 295 turns had an omitted move at least 0.10 ahead of the best shortlisted move in both orientations. The hybrid's depth-four search preferred an omitted move in four of those turns and tied in two. Use a new output directory after changing agent code or settings. The CNN search policy on this branch uses the later `90f6fe0` revision.
