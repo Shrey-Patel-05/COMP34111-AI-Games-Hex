@@ -1,0 +1,44 @@
+# Azalea continuation benchmark
+
+The experiment uses 24 held-out 11×11 Fusekipedia positions by default, with eight starting boards per phase. Each matchup plays both colours on each board for 192 games total. The seed for a board and colour is shared across matchups.
+
+| Matchup | What it measures |
+| --- | --- |
+| Hybrid vs Azalea | Head-to-head performance against the pretrained neural MCTS agent |
+| Hybrid vs Q-learning | The hybrid against the standalone continuation checkpoint |
+| Q-learning vs Azalea | Standalone Q-learning against the same external opponent |
+| Widening-only vs Azalea | The hybrid's search with the learned ordering removed, for a paired comparison against Azalea |
+
+Azalea uses its published `hex11-20180712-3362.policy.pth` weights and upstream neural network, Hex simulator and MCTS. The runner checks the checkpoint's SHA-256 before loading it. The compatibility edits update the Numba import and tensor flattening for modern PyTorch. The adapter uses small MCTS batches to check the clock between batches and reuses the search tree between turns. [Azalea upstream](https://github.com/jseppanen/azalea/tree/aea0e6f76f2d76e2c527163c88268c5a6e7dfd8b)
+
+The engine and both agents share one pinned logical CPU. Torch and numerical libraries use one thread. Hybrid, widening-only and Azalea target 200 ms of search per move. Each agent gets the same hard 250 ms deadline for its entire move reply, plus the coursework engine's five-minute game clock. Standalone Q-learning returns after scoring the available placements. CPU and wall timings exclude process startup and Azalea's JIT warm-up. A missed deadline is a recorded forfeit.
+
+## Run in the coursework container
+
+From the repository root, with the coursework container `hex` running and mounting this checkout, prepare a separate runtime once.
+
+```sh
+docker exec hex python3 -m venv .cache/hex-experiment/azalea-runtime/venv
+docker exec hex sh -ec '
+  azalea_python=.cache/hex-experiment/azalea-runtime/venv/bin/python
+  coursework_site=$(python3 -c "import sysconfig; print(sysconfig.get_path(\"purelib\"))")
+  azalea_site=$($azalea_python -c "import sysconfig; print(sysconfig.get_path(\"purelib\"))")
+  printf "%s\n" "$coursework_site" > "$azalea_site/coursework.pth"
+'
+docker exec hex .cache/hex-experiment/azalea-runtime/venv/bin/python -m pip install \
+  -r experiments/azalea_benchmark/requirements.txt
+docker exec hex python3 -m experiments.azalea_benchmark.prepare
+docker exec hex sh -c 'test -f .cache/hex-experiment/positions.json || python3 -m experiments.hex_experiment prepare'
+```
+
+Run a 24-game smoke test with one board per phase, then use a separate directory for the default 192-game run.
+
+```sh
+docker exec hex .cache/hex-experiment/azalea-runtime/venv/bin/python \
+  -m experiments.azalea_benchmark.run --boards-per-phase 1 \
+  --out .cache/hex-experiment/azalea-smoke
+docker exec hex .cache/hex-experiment/azalea-runtime/venv/bin/python \
+  -m experiments.azalea_benchmark.run --out .cache/hex-experiment/azalea-benchmark
+```
+
+`plan.json` records the board IDs, checksums, runtime and time limits. `games.jsonl` records wins, forfeits, start-up times and per-move CPU and wall times. `summary.json` reports results by pairing and colour, mean and 95th-percentile move times, average compute per game and paired win-rate differences versus Azalea. The 95% intervals resample whole starting boards. Rerun with the same inputs and output directory to resume completed games.
