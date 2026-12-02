@@ -225,22 +225,8 @@ class Game:
     def _make_move(self, m: Move):
         """Performs a valid move on the board, then prints its results."""
 
-        if m.x == -1 and m.y == -1:
-            self.players[Colour.RED], self.players[Colour.BLUE] = (
-                self.players[Colour.BLUE],
-                self.players[Colour.RED],
-            )
-            self.players[Colour.RED].agent.colour = Colour.RED
-            self.players[Colour.BLUE].agent.colour = Colour.BLUE
-            logger.debug("This is a swap move.")
-            logger.debug(
-                f"{self.players[Colour.RED].name} colour:{self.players[Colour.RED].agent.colour.name}"
-            )
-            logger.debug(
-                f"{self.players[Colour.BLUE].name}, colour:{self.players[Colour.BLUE].agent.colour.name}"
-            )
-
-            self.current_player = Colour.opposite(self.current_player)
+        if m.is_swap():
+            self.board.swap_opening()
             self.has_swapped = True
         else:
             self.board.set_tile_colour(m.x, m.y, self.current_player)

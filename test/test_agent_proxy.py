@@ -142,11 +142,16 @@ class SeedAgent(QuickAgent):
 
 
 class ColourCheckAgent(QuickAgent):
-    """Player 1. After the opponent swaps on turn 2, it must be Blue."""
+    """Player 1 sees the reflected Blue opening and remains Red."""
 
     def make_move(self, turn, board, opp_move):
-        if turn == 3 and opp_move is not None and opp_move.is_swap():
-            assert self.colour == Colour.BLUE, f"colour is {self.colour} after the swap"
+        if turn == 1:
+            return Move(0, 1)
+        if turn == 3:
+            assert opp_move is not None and opp_move.is_swap()
+            assert self.colour == Colour.RED
+            assert board.tiles[0][1].colour is None
+            assert board.tiles[1][0].colour == Colour.BLUE
         return first_empty(board)
 
 

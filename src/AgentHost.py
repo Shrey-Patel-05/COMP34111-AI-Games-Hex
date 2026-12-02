@@ -100,8 +100,6 @@ def main():
             opp_move = None
         elif command == "SWAP":
             opp_move = Move(-1, -1)
-            # as in the in-process engine: the opponent swapped, so our colour changes
-            agent.colour = Colour.opposite(agent.colour)
         else:
             x, y = move_text.split(",")
             opp_move = Move(int(x), int(y))
@@ -121,9 +119,6 @@ def main():
         except TypeError:
             send({"bad": f"the move has coordinates that are not integers: {m.x!r}, {m.y!r}"})
             continue
-        if x == -1 and y == -1 and turn == 2:
-            # our own swap: we play the other colour from now on
-            agent.colour = Colour.opposite(agent.colour)
         send({"move": [x, y]})
     return 0
 

@@ -23,8 +23,7 @@ class NaiveAgent(AgentBase):
         """The game engine will call this method to request a move from the agent.
         If the agent is to make the first move, opp_move will be None.
         If the opponent has made a move, opp_move will contain the opponent's move.
-        If the opponent has made a swap move, opp_move will contain a Move object with x=-1 and y=-1,
-        the game engine will also change your colour to the opponent colour.
+        If the opponent swaps, opp_move is Move(-1, -1).
 
         Args:
             turn (int): The current turn

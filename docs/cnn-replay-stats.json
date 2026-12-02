@@ -1,0 +1,556 @@
+{
+  "diagnostics": {
+    "Red": {
+      "won": false,
+      "opening": [
+        10,
+        9
+      ],
+      "blue_reply": "swap",
+      "first_missed_tactic": {
+        "turn": 33,
+        "played": [
+          1,
+          4
+        ],
+        "opponent_wins_at": [
+          [
+            1,
+            1
+          ]
+        ],
+        "safe_moves": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "Blue": {
+      "won": false,
+      "opening": [
+        0,
+        0
+      ],
+      "blue_reply": [
+        9,
+        10
+      ],
+      "first_missed_tactic": null
+    }
+  },
+  "training_examples": 236,
+  "evaluation": {
+    "cnn": {
+      "linear_q": {
+        "Red": [
+          {
+            "opening": null,
+            "won": false
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": true
+          }
+        ],
+        "Blue": [
+          {
+            "opening": null,
+            "won": false
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": true
+          }
+        ]
+      },
+      "heuristic": {
+        "Red": [
+          {
+            "opening": null,
+            "won": false
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": false
+          }
+        ],
+        "Blue": [
+          {
+            "opening": null,
+            "won": false
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": false
+          }
+        ]
+      }
+    },
+    "search": {
+      "linear_q": {
+        "Red": [
+          {
+            "opening": null,
+            "won": true
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": true
+          }
+        ],
+        "Blue": [
+          {
+            "opening": null,
+            "won": true
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": true
+          }
+        ]
+      },
+      "heuristic": {
+        "Red": [
+          {
+            "opening": null,
+            "won": false
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": false
+          }
+        ],
+        "Blue": [
+          {
+            "opening": null,
+            "won": true
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": false
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": false
+          }
+        ]
+      }
+    },
+    "replay_search": {
+      "linear_q": {
+        "Red": [
+          {
+            "opening": null,
+            "won": true
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": true
+          }
+        ],
+        "Blue": [
+          {
+            "opening": null,
+            "won": true
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": true
+          }
+        ]
+      },
+      "heuristic": {
+        "Red": [
+          {
+            "opening": null,
+            "won": true
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": true
+          }
+        ],
+        "Blue": [
+          {
+            "opening": null,
+            "won": true
+          },
+          {
+            "opening": [
+              5,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              2,
+              8
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              8,
+              2
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              0,
+              5
+            ],
+            "won": true
+          },
+          {
+            "opening": [
+              4,
+              7
+            ],
+            "won": true
+          }
+        ]
+      }
+    }
+  }
+}

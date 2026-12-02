@@ -28,10 +28,10 @@ class TestQLearning(unittest.TestCase):
                 self.assertEqual(greedy.call_args.args[-1], weights)
 
     def test_afterstate_handles_swap_and_restores_cells(self):
-        cells = [RED, 0, 0, 0]
-        self.assertEqual(afterstate(cells, 2, BLUE, -1), features(cells, 2, RED))
-        self.assertEqual(afterstate(cells, 2, RED, 2)[-1], 1.0)
-        self.assertEqual(cells, [RED, 0, 0, 0])
+        cells = [0, RED, 0, 0]
+        self.assertEqual(afterstate(cells, 2, BLUE, -1), features([0, 0, BLUE, 0], 2, BLUE))
+        self.assertEqual(afterstate(cells, 2, RED, 3)[-1], 1.0)
+        self.assertEqual(cells, [0, RED, 0, 0])
 
     def test_bootstrap_and_terminal_targets(self):
         def scripted_greedy(cells, *args):
@@ -65,5 +65,8 @@ class TestQLearning(unittest.TestCase):
                         opening=0, force_swap=force_swap,
                     )
                 self.assertEqual(swapped, force_swap)
-                self.assertEqual(won, not force_swap)
-                self.assertEqual(decisions, [(BLUE, force_swap, False), (RED, not force_swap, False)])
+                self.assertTrue(won)
+                expected = [(BLUE, False, False), (RED, True, False)]
+                if force_swap:
+                    expected.insert(0, (RED, True, False))
+                self.assertEqual(decisions, expected)

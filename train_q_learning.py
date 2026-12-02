@@ -30,7 +30,7 @@ def play(size, starting_side, weights, opponent, rng, *, epsilon=0.0,
          alpha=0.0, gamma=0.98, opening=None, force_swap=None, turn_two_rng=None):
     board = Board(size)
     cells = [0] * (size * size)
-    learner_side, side = starting_side, RED
+    side = RED
     turn = 1
     pending = None
     times = []
@@ -43,7 +43,7 @@ def play(size, starting_side, weights, opponent, rng, *, epsilon=0.0,
             action = opening
         elif turn == 2 and force_swap is True:
             action = -1
-        elif side == learner_side:
+        elif side == starting_side:
             if turn == 2 and force_swap is False:
                 actions.remove(-1)
             start = perf_counter()
@@ -73,17 +73,20 @@ def play(size, starting_side, weights, opponent, rng, *, epsilon=0.0,
             action, _, _ = greedy(cells, size, side, actions, opponent_weights)
 
         if action == -1:
-            learner_side = -learner_side
+            opening_index = cells.index(RED)
+            row, column = board.swap_opening()
+            cells[opening_index] = 0
+            cells[row * size + column] = BLUE
             swapped = True
         else:
             cells[action] = side
             board.set_tile_colour(*divmod(action, size), COLOURS[side])
             if board.has_ended(COLOURS[side]):
-                won = side == learner_side
+                won = side == starting_side
                 if pending is not None:
                     update(weights, pending, 1.0 if won else -1.0, alpha)
                 return won, times, swapped
-            side = -side
+        side = -side
         turn += 1
 
 

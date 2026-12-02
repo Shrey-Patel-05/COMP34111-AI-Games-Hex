@@ -5,10 +5,12 @@ from src.AgentBase import AgentBase
 from src.Move import Move
 from src.Board import Board
 from src.Game import logger
+from src.LegacySwapProtocol import LegacySwapProtocol
 
 class MCTSAgent(AgentBase):
     def __init__(self, colour: Colour):
         super().__init__(colour)
+        self.protocol = LegacySwapProtocol()
 
         self.agent_process = subprocess.Popen(
             ["./agents/MCTSAgent/mcts-hex"],
@@ -25,8 +27,7 @@ class MCTSAgent(AgentBase):
         """The game engine will call this method to request a move from the agent.
         If the agent is to make the first move, opp_move will be None.
         If the opponent has made a move, opp_move will contain the opponent's move.
-        If the opponent has made a swap move, opp_move will contain a Move object with x=-1 and y=-1,
-        the game engine will also change your colour to the opponent colour.
+        If the opponent swaps, opp_move is Move(-1, -1).
 
         Args:
             turn (int): The current turn
@@ -37,15 +38,7 @@ class MCTSAgent(AgentBase):
             Move: The agent's move
         """
 
-        # protocol format: rows joined by commas, R/B/0 per tile
-        board_string = board.to_protocol_string()
-
-        if opp_move is None:
-            command = f"START;;{board_string};{turn};"
-        elif opp_move.x == -1 and opp_move.y == -1:
-            command = f"SWAP;;{board_string};{turn};"
-        else:
-            command = f"CHANGE;{opp_move.x},{opp_move.y};{board_string};{turn};"
+        command = self.protocol.command(turn, board, opp_move)
 
         self.agent_process.stdin.write(command + "\n")
         self.agent_process.stdin.flush()
@@ -59,4 +52,4 @@ class MCTSAgent(AgentBase):
             )
         # assuming the response takes the form "x,y" with -1,-1 if the agent wants to make a swap move
         x, y = map(int, response.split(","))
-        return Move(x, y)
+        return self.protocol.move(x, y)

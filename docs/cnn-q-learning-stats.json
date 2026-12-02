@@ -1,0 +1,144 @@
+{
+  "seed": 42,
+  "evaluation_seed": 1000042,
+  "training_size": 5,
+  "episodes": 800,
+  "alpha": 0.001,
+  "gamma": 0.98,
+  "epsilon_start": 0.3,
+  "epsilon_end": 0.03,
+  "target_sync_games": 10,
+  "training_seconds": 25.61,
+  "initial": {
+    "5": {
+      "random": {
+        "RED": {
+          "wins": 17,
+          "games": 32
+        },
+        "BLUE": {
+          "wins": 20,
+          "games": 32
+        }
+      },
+      "heuristic": {
+        "RED": {
+          "wins": 0,
+          "games": 32
+        },
+        "BLUE": {
+          "wins": 0,
+          "games": 32
+        }
+      },
+      "linear_q_random_ties": {
+        "RED": {
+          "wins": 0,
+          "games": 32
+        },
+        "BLUE": {
+          "wins": 0,
+          "games": 32
+        }
+      }
+    },
+    "11": {
+      "random": {
+        "RED": {
+          "wins": 5,
+          "games": 8
+        },
+        "BLUE": {
+          "wins": 3,
+          "games": 8
+        }
+      },
+      "heuristic": {
+        "RED": {
+          "wins": 0,
+          "games": 8
+        },
+        "BLUE": {
+          "wins": 0,
+          "games": 8
+        }
+      },
+      "linear_q_random_ties": {
+        "RED": {
+          "wins": 0,
+          "games": 8
+        },
+        "BLUE": {
+          "wins": 0,
+          "games": 8
+        }
+      }
+    }
+  },
+  "trained": {
+    "5": {
+      "random": {
+        "RED": {
+          "wins": 31,
+          "games": 32
+        },
+        "BLUE": {
+          "wins": 31,
+          "games": 32
+        }
+      },
+      "heuristic": {
+        "RED": {
+          "wins": 32,
+          "games": 32
+        },
+        "BLUE": {
+          "wins": 21,
+          "games": 32
+        }
+      },
+      "linear_q_random_ties": {
+        "RED": {
+          "wins": 32,
+          "games": 32
+        },
+        "BLUE": {
+          "wins": 25,
+          "games": 32
+        }
+      }
+    },
+    "11": {
+      "random": {
+        "RED": {
+          "wins": 8,
+          "games": 8
+        },
+        "BLUE": {
+          "wins": 8,
+          "games": 8
+        }
+      },
+      "heuristic": {
+        "RED": {
+          "wins": 3,
+          "games": 8
+        },
+        "BLUE": {
+          "wins": 4,
+          "games": 8
+        }
+      },
+      "linear_q_random_ties": {
+        "RED": {
+          "wins": 4,
+          "games": 8
+        },
+        "BLUE": {
+          "wins": 1,
+          "games": 8
+        }
+      }
+    }
+  }
+}

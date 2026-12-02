@@ -4,6 +4,7 @@ from src.AgentBase import AgentBase
 from src.Board import Board
 from src.Colour import Colour
 from src.Move import Move
+from src.LegacySwapProtocol import LegacySwapProtocol
 from copy import deepcopy
 
 
@@ -32,6 +33,7 @@ class ExternalAgent(AgentBase):
 
     def __init__(self, colour: Colour):
         super().__init__(colour)
+        self.protocol = LegacySwapProtocol()
         # spawn a process that calls a compiled java NaiveAgent.class file and passes two arguments:
         # - "R" or "B" to tell the agent which colour it is
         # - 11, which is the size of the board
@@ -53,8 +55,7 @@ class ExternalAgent(AgentBase):
         """The game engine will call this method to request a move from the agent.
         If the agent is to make the first move, opp_move will be None.
         If the opponent has made a move, opp_move will contain the opponent's move.
-        If the opponent has made a swap move, opp_move will contain a Move object with x=-1 and y=-1,
-        the game engine will also change your colour to the opponent colour.
+        If the opponent swaps, opp_move is Move(-1, -1).
 
         Args:
             turn (int): The current turn
@@ -64,16 +65,7 @@ class ExternalAgent(AgentBase):
         Returns:
             Move: The agent's move
         """
-        # protocol format: rows joined by commas, R/B/0 per tile
-        board_string = board.to_protocol_string()
-
-        if opp_move is None:
-            # should be turn 1
-            command = f"START;;{board_string};{turn};"
-        elif opp_move.is_swap():
-            command = f"SWAP;;{board_string};{turn};"
-        else:
-            command = f"CHANGE;{opp_move.x},{opp_move.y};{board_string};{turn};"
+        command = self.protocol.command(turn, board, opp_move)
 
         # send the command to the agent process and get response
         self.agent_process.stdin.write(command + "\n")
@@ -89,4 +81,4 @@ class ExternalAgent(AgentBase):
 
         # assuming the response takes the form "x,y" with -1,-1 if the agent wants to make a swap move
         x, y = response.split(",")
-        return Move(int(x), int(y))
+        return self.protocol.move(int(x), int(y))

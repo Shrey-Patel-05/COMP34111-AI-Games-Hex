@@ -95,9 +95,9 @@ python3 check_submission.py Group007      # checks agents/Group007/
 The experimental Q-learning agent scores every legal move with a linear
 model. It uses edge-to-edge connection costs, bridges weighted by their
 estimated contribution to a connecting route, spare cells along nearly
-cheapest routes, and a completed-connection feature. Swap is evaluated from
-the colour the agent would take over. Equal scores favour cells nearer the
-centre, then row order.
+cheapest routes, and a completed-connection feature. Swap is evaluated on
+the board with the opening stone reflected and recoloured Blue. Equal scores
+favour cells nearer the centre, then row order.
 
 ```bash
 python3 Hex.py -p1 "agents.QLearningAgent.QLearningAgent QLearningAgent" --seed 42 -l
@@ -114,7 +114,8 @@ python Hex.py --debug -p1 "agents.DefaultAgents.HumanAgent HumanAgent" -p1Name Y
 Enter a zero-based row and column separated by a space, such as `5 5` on
 the default 11×11 board. Red connects top to bottom, and Blue connects left
 to right. To start as Blue, exchange the two agent specifications and
-their names. As Blue, you can enter `swap` on turn 2 to take over Red.
+their names. As Blue, you can enter `swap` on turn 2 to claim the opening
+stone at its reflected coordinates. Both players keep their colours.
 `--debug` gives the human player access to the terminal and disables the
 move time limit.
 
@@ -141,6 +142,57 @@ python3 Hex.py -p1 "agents.QLearningAgent.QLearningAgent OpeningQLearningAgent" 
 The experiment sweeps 5×5 openings, retrains continuation play if no opening
 wins at least half its games in both branches, and tests a shortlist on
 11×11. Its report includes the chosen openings, weights, and fresh-seed results.
+
+## CNN Q-learning agent
+
+The CNN learns directly from two board planes containing friendly and
+opposing stones. It scores each legal move's resulting board in one batch.
+Training alternates colours against random and heuristic opponents. The
+target is the discounted best next-move score after the opponent's reply,
+or +1 for a win and −1 for a loss. A separate target network is refreshed
+every 10 games.
+
+With CPU PyTorch installed, train and play from the repository root:
+
+```bash
+python3 train_hex_cnn.py
+python3 Hex.py -p1 "agents.CNNAgent.CNNAgent CNNAgent" --seed 42
+```
+
+The default run trains on 5×5, evaluates on 5×5 and 11×11 with held-out
+seeds, and writes the checkpoint and evaluation report. Use `--checkpoint`
+and `--stats` to save an experimental run elsewhere.
+
+Play the 11×11 fine-tuned checkpoint with:
+
+```bash
+python3 Hex.py -p1 "agents.CNNAgent.CNNAgent CNN11Agent" --seed 43
+```
+
+To reproduce the fine-tuning run, start from the 5×5 checkpoint:
+
+```bash
+python3 train_hex_cnn.py --size 11 --episodes 600 --seed 43 --alpha 0.0003 --eval-games-per-side 16 --init-checkpoint agents/CNNAgent/weights.pt --checkpoint agents/CNNAgent/weights_11x11.pt --stats docs/cnn-q-learning-11x11-stats.json
+```
+
+Use `--opponent linear-q` to train against the frozen linear Q-learning
+checkpoint with its usual move ordering. The checkpoint trained this way
+is available as `CNN11LinearAgent`:
+
+```bash
+python3 train_hex_cnn.py --size 11 --episodes 400 --seed 44 --alpha 0.0003 --eval-games-per-side 16 --opponent linear-q --init-checkpoint agents/CNNAgent/weights.pt --checkpoint agents/CNNAgent/weights_11x11_linear.pt --stats docs/cnn-q-learning-vs-linear-stats.json
+python3 Hex.py -p1 "agents.CNNAgent.CNNAgent CNN11LinearAgent" -p2 "agents.QLearningAgent.QLearningAgent QLearningAgent" --seed 44
+```
+
+`CNN11SearchAgent` checks immediate wins and blocks, then evaluates the
+linear agent's predicted reply to each shortlisted move. `CNN11ReplayAgent`
+uses the same search with weights updated on replayed positions and
+alternative continuations. Reproduce the training and opening benchmark with
+`python3 train_hex_replay.py`.
+
+```bash
+python3 Hex.py -p1 "agents.CNNAgent.SearchAgent CNN11ReplayAgent" -p2 "agents.QLearningAgent.QLearningAgent QLearningAgent" --seed 45
+```
 
 ## Run the tests
 

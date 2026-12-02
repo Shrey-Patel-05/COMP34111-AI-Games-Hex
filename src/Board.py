@@ -199,6 +199,13 @@ class Board:
     def set_tile_colour(self, x, y, colour) -> None:
         self.tiles[x][y].colour = colour
 
+    def swap_opening(self) -> tuple[int, int]:
+        """Replace Red's opening stone with Blue at the reflected coordinates."""
+        opening = next(tile for row in self.tiles for tile in row if tile.colour == Colour.RED)
+        self.set_tile_colour(opening.x, opening.y, None)
+        self.set_tile_colour(opening.y, opening.x, Colour.BLUE)
+        return opening.y, opening.x
+
     def _compute_shortest_winning_path(self, colour: Colour):
         """Use BFS to find a shortest connection between the two sides
         for the winning colour and store it in _winning_path.

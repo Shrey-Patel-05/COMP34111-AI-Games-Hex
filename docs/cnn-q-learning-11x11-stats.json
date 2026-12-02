@@ -1,0 +1,81 @@
+{
+  "seed": 43,
+  "evaluation_seed": 1000043,
+  "training_size": 11,
+  "initial_checkpoint": "agents\\CNNAgent\\weights.pt",
+  "episodes": 600,
+  "alpha": 0.0003,
+  "gamma": 0.98,
+  "epsilon_start": 0.3,
+  "epsilon_end": 0.03,
+  "target_sync_games": 10,
+  "training_seconds": 296.52,
+  "initial": {
+    "11": {
+      "random": {
+        "RED": {
+          "wins": 16,
+          "games": 16
+        },
+        "BLUE": {
+          "wins": 16,
+          "games": 16
+        }
+      },
+      "heuristic": {
+        "RED": {
+          "wins": 7,
+          "games": 16
+        },
+        "BLUE": {
+          "wins": 7,
+          "games": 16
+        }
+      },
+      "linear_q_random_ties": {
+        "RED": {
+          "wins": 8,
+          "games": 16
+        },
+        "BLUE": {
+          "wins": 1,
+          "games": 16
+        }
+      }
+    }
+  },
+  "trained": {
+    "11": {
+      "random": {
+        "RED": {
+          "wins": 16,
+          "games": 16
+        },
+        "BLUE": {
+          "wins": 16,
+          "games": 16
+        }
+      },
+      "heuristic": {
+        "RED": {
+          "wins": 16,
+          "games": 16
+        },
+        "BLUE": {
+          "wins": 0,
+          "games": 16
+        }
+      },
+      "linear_q_random_ties": {
+        "RED": {
+          "wins": 0,
+          "games": 16
+        },
+        "BLUE": {
+          "wins": 5,
+          "games": 16
+        }
+      }
+    }
+  }
+}

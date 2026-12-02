@@ -46,12 +46,6 @@ class TestGame(unittest.TestCase):
         self.game._make_move(move)
         self.assertEqual(self.game._board.tiles[0][0].colour, Colour.RED)
 
-    def test_make_swap_move(self):
-        move = Move(-1, -1)
-        self.game._make_move(move)
-        self.assertTrue(self.game.has_swapped)
-        self.assertEqual(self.game.current_player, Colour.BLUE)
-
     def test_end_game_win(self):
         result = self.game._end_game(EndState.WIN)
         self.assertEqual(result["winner"], "Player1")
@@ -96,13 +90,19 @@ class TestGame(unittest.TestCase):
         self.assertTrue(self.game.is_valid_move(Move(-1, -1), 2, self.board))
         self.assertFalse(self.game.is_valid_move(Move(-1, -1), 3, self.board))
 
-    def test_swap_changes_agent_colours(self):
-        self.game._make_move(Move(0, 0))  # turn 1, Red
+    def test_swap_reflects_opening_and_keeps_agent_colours(self):
+        self.player1.agent.colour = Colour.RED
+        self.player2.agent.colour = Colour.BLUE
+        self.game._make_move(Move(1, 2))  # turn 1, Red
         self.game.current_player = Colour.BLUE
         self.game._make_move(Move(-1, -1))  # player 2 swaps
-        self.assertEqual(self.game.players[Colour.RED], self.player2)
-        self.assertEqual(self.player2.agent.colour, Colour.RED)
-        self.assertEqual(self.player1.agent.colour, Colour.BLUE)
+        self.assertTrue(self.game.has_swapped)
+        self.assertIsNone(self.game.board.tiles[1][2].colour)
+        self.assertEqual(self.game.board.tiles[2][1].colour, Colour.BLUE)
+        self.assertEqual(self.game.current_player, Colour.BLUE)
+        self.assertEqual(self.game.players[Colour.RED], self.player1)
+        self.assertEqual(self.player1.agent.colour, Colour.RED)
+        self.assertEqual(self.player2.agent.colour, Colour.BLUE)
 
     def test_agent_exception_is_crash_loss(self):
         self.player1.agent.make_move.side_effect = ValueError("bug in agent")

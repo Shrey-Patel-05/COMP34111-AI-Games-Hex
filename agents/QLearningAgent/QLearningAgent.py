@@ -124,7 +124,8 @@ def legal_actions(cells, size, turn):
 
 def afterstate(cells, size, side, action):
     if action == -1:
-        return features(cells, size, -side)
+        reflected = [-cells[column * size + row] for row in range(size) for column in range(size)]
+        return features(reflected, size, side)
     cells[action] = side
     try:
         return features(cells, size, side)
