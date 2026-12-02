@@ -195,6 +195,12 @@ alternative continuations. Reproduce the training and opening benchmark with
 python3 Hex.py -p1 "agents.CNNAgent.SearchAgent CNN11ReplayAgent" -p2 "agents.QLearningAgent.QLearningAgent QLearningAgent" --seed 45
 ```
 
+`CNN11AzaleaAgent` uses the same search with a checkpoint fine-tuned on
+continuations played against Azalea. To reproduce the training run, prepare
+the pinned Azalea runtime and Fusekipedia positions as described in the
+[Azalea benchmark guide](experiments/azalea_benchmark/README.md), then run
+`python3 train_hex_azalea.py --workers 3` from the repo root.
+
 ## Run the tests
 
 ```bash

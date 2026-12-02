@@ -1,0 +1,1099 @@
+{
+  "starting_checkpoint": "weights_11x11_replay.pt",
+  "trained_checkpoint": "weights_11x11_azalea.pt",
+  "training_examples": 1246,
+  "training": [
+    {
+      "game_id": "1829607",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4700,
+      "won": false,
+      "turns": 42
+    },
+    {
+      "game_id": "1829607",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4700,
+      "won": false,
+      "turns": 59
+    },
+    {
+      "game_id": "1829603",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4701,
+      "won": false,
+      "turns": 46
+    },
+    {
+      "game_id": "1829603",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4701,
+      "won": false,
+      "turns": 45
+    },
+    {
+      "game_id": "1846381",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4702,
+      "won": false,
+      "turns": 58
+    },
+    {
+      "game_id": "1846381",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4702,
+      "won": false,
+      "turns": 77
+    },
+    {
+      "game_id": "1760187",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4703,
+      "won": false,
+      "turns": 28
+    },
+    {
+      "game_id": "1760187",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4703,
+      "won": false,
+      "turns": 33
+    },
+    {
+      "game_id": "1794427",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4704,
+      "won": false,
+      "turns": 44
+    },
+    {
+      "game_id": "1794427",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4704,
+      "won": false,
+      "turns": 79
+    },
+    {
+      "game_id": "1836762",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4705,
+      "won": false,
+      "turns": 98
+    },
+    {
+      "game_id": "1836762",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4705,
+      "won": false,
+      "turns": 67
+    },
+    {
+      "game_id": "1765598",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4706,
+      "won": false,
+      "turns": 66
+    },
+    {
+      "game_id": "1765598",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4706,
+      "won": false,
+      "turns": 43
+    },
+    {
+      "game_id": "1771122",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4707,
+      "won": false,
+      "turns": 44
+    },
+    {
+      "game_id": "1771122",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4707,
+      "won": false,
+      "turns": 73
+    },
+    {
+      "game_id": "1783582",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4708,
+      "won": false,
+      "turns": 60
+    },
+    {
+      "game_id": "1783582",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4708,
+      "won": false,
+      "turns": 71
+    },
+    {
+      "game_id": "1821929",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4709,
+      "won": false,
+      "turns": 28
+    },
+    {
+      "game_id": "1821929",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4709,
+      "won": false,
+      "turns": 41
+    },
+    {
+      "game_id": "1826150",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4710,
+      "won": false,
+      "turns": 52
+    },
+    {
+      "game_id": "1826150",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4710,
+      "won": false,
+      "turns": 39
+    },
+    {
+      "game_id": "1768507",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4711,
+      "won": false,
+      "turns": 70
+    },
+    {
+      "game_id": "1768507",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4711,
+      "won": false,
+      "turns": 77
+    },
+    {
+      "game_id": "1821928",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4712,
+      "won": false,
+      "turns": 58
+    },
+    {
+      "game_id": "1821928",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4712,
+      "won": false,
+      "turns": 33
+    },
+    {
+      "game_id": "1787042",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4713,
+      "won": false,
+      "turns": 48
+    },
+    {
+      "game_id": "1787042",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4713,
+      "won": false,
+      "turns": 57
+    },
+    {
+      "game_id": "1836760",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4714,
+      "won": false,
+      "turns": 76
+    },
+    {
+      "game_id": "1836760",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4714,
+      "won": false,
+      "turns": 71
+    },
+    {
+      "game_id": "1841964",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4715,
+      "won": false,
+      "turns": 52
+    },
+    {
+      "game_id": "1841964",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4715,
+      "won": false,
+      "turns": 35
+    },
+    {
+      "game_id": "1830253",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4716,
+      "won": false,
+      "turns": 60
+    },
+    {
+      "game_id": "1830253",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4716,
+      "won": false,
+      "turns": 39
+    },
+    {
+      "game_id": "1774789",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4717,
+      "won": false,
+      "turns": 58
+    },
+    {
+      "game_id": "1774789",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4717,
+      "won": false,
+      "turns": 65
+    },
+    {
+      "game_id": "1823015",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4718,
+      "won": false,
+      "turns": 34
+    },
+    {
+      "game_id": "1823015",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4718,
+      "won": false,
+      "turns": 33
+    },
+    {
+      "game_id": "1833213",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4719,
+      "won": false,
+      "turns": 68
+    },
+    {
+      "game_id": "1833213",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4719,
+      "won": false,
+      "turns": 91
+    },
+    {
+      "game_id": "1779361",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4720,
+      "won": false,
+      "turns": 74
+    },
+    {
+      "game_id": "1779361",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4720,
+      "won": false,
+      "turns": 59
+    },
+    {
+      "game_id": "1856712",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4721,
+      "won": false,
+      "turns": 52
+    },
+    {
+      "game_id": "1856712",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4721,
+      "won": false,
+      "turns": 43
+    },
+    {
+      "game_id": "1789268",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4722,
+      "won": false,
+      "turns": 58
+    },
+    {
+      "game_id": "1789268",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4722,
+      "won": false,
+      "turns": 47
+    },
+    {
+      "game_id": "1837228",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4723,
+      "won": false,
+      "turns": 72
+    },
+    {
+      "game_id": "1837228",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4723,
+      "won": false,
+      "turns": 53
+    },
+    {
+      "game_id": "1829607",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4724,
+      "won": false,
+      "turns": 44
+    },
+    {
+      "game_id": "1829607",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4724,
+      "won": false,
+      "turns": 45
+    },
+    {
+      "game_id": "1829603",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4725,
+      "won": false,
+      "turns": 46
+    },
+    {
+      "game_id": "1829603",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4725,
+      "won": false,
+      "turns": 45
+    },
+    {
+      "game_id": "1846381",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4726,
+      "won": false,
+      "turns": 58
+    },
+    {
+      "game_id": "1846381",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4726,
+      "won": false,
+      "turns": 59
+    },
+    {
+      "game_id": "1760187",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4727,
+      "won": false,
+      "turns": 28
+    },
+    {
+      "game_id": "1760187",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4727,
+      "won": false,
+      "turns": 31
+    },
+    {
+      "game_id": "1794427",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4728,
+      "won": false,
+      "turns": 46
+    },
+    {
+      "game_id": "1794427",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4728,
+      "won": false,
+      "turns": 47
+    },
+    {
+      "game_id": "1836762",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4729,
+      "won": false,
+      "turns": 96
+    },
+    {
+      "game_id": "1836762",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4729,
+      "won": false,
+      "turns": 79
+    },
+    {
+      "game_id": "1765598",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4730,
+      "won": false,
+      "turns": 60
+    },
+    {
+      "game_id": "1765598",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4730,
+      "won": false,
+      "turns": 39
+    },
+    {
+      "game_id": "1771122",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4731,
+      "won": false,
+      "turns": 60
+    },
+    {
+      "game_id": "1771122",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4731,
+      "won": false,
+      "turns": 69
+    },
+    {
+      "game_id": "1783582",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4732,
+      "won": false,
+      "turns": 60
+    },
+    {
+      "game_id": "1783582",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4732,
+      "won": false,
+      "turns": 71
+    },
+    {
+      "game_id": "1821929",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4733,
+      "won": false,
+      "turns": 28
+    },
+    {
+      "game_id": "1821929",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4733,
+      "won": false,
+      "turns": 31
+    },
+    {
+      "game_id": "1826150",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4734,
+      "won": false,
+      "turns": 40
+    },
+    {
+      "game_id": "1826150",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4734,
+      "won": false,
+      "turns": 39
+    },
+    {
+      "game_id": "1768507",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4735,
+      "won": false,
+      "turns": 74
+    },
+    {
+      "game_id": "1768507",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4735,
+      "won": false,
+      "turns": 83
+    },
+    {
+      "game_id": "1821928",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4736,
+      "won": false,
+      "turns": 50
+    },
+    {
+      "game_id": "1821928",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4736,
+      "won": false,
+      "turns": 35
+    },
+    {
+      "game_id": "1787042",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4737,
+      "won": false,
+      "turns": 48
+    },
+    {
+      "game_id": "1787042",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4737,
+      "won": false,
+      "turns": 53
+    },
+    {
+      "game_id": "1836760",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4738,
+      "won": false,
+      "turns": 72
+    },
+    {
+      "game_id": "1836760",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4738,
+      "won": false,
+      "turns": 63
+    },
+    {
+      "game_id": "1841964",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4739,
+      "won": false,
+      "turns": 40
+    },
+    {
+      "game_id": "1841964",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4739,
+      "won": false,
+      "turns": 43
+    },
+    {
+      "game_id": "1830253",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4740,
+      "won": false,
+      "turns": 46
+    },
+    {
+      "game_id": "1830253",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4740,
+      "won": false,
+      "turns": 37
+    },
+    {
+      "game_id": "1774789",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4741,
+      "won": false,
+      "turns": 60
+    },
+    {
+      "game_id": "1774789",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4741,
+      "won": false,
+      "turns": 59
+    },
+    {
+      "game_id": "1823015",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4742,
+      "won": false,
+      "turns": 42
+    },
+    {
+      "game_id": "1823015",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4742,
+      "won": false,
+      "turns": 39
+    },
+    {
+      "game_id": "1833213",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4743,
+      "won": false,
+      "turns": 84
+    },
+    {
+      "game_id": "1833213",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4743,
+      "won": false,
+      "turns": 63
+    },
+    {
+      "game_id": "1779361",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4744,
+      "won": false,
+      "turns": 64
+    },
+    {
+      "game_id": "1779361",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4744,
+      "won": false,
+      "turns": 61
+    },
+    {
+      "game_id": "1856712",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 4745,
+      "won": false,
+      "turns": 38
+    },
+    {
+      "game_id": "1856712",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 4745,
+      "won": false,
+      "turns": 33
+    },
+    {
+      "game_id": "1789268",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 4746,
+      "won": false,
+      "turns": 50
+    },
+    {
+      "game_id": "1789268",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 4746,
+      "won": false,
+      "turns": 69
+    },
+    {
+      "game_id": "1837228",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 4747,
+      "won": false,
+      "turns": 72
+    },
+    {
+      "game_id": "1837228",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 4747,
+      "won": false,
+      "turns": 53
+    }
+  ],
+  "before": [
+    {
+      "game_id": "1760231",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 46,
+      "won": false,
+      "turns": 40
+    },
+    {
+      "game_id": "1760231",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 46,
+      "won": false,
+      "turns": 27
+    },
+    {
+      "game_id": "1790605",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 47,
+      "won": false,
+      "turns": 74
+    },
+    {
+      "game_id": "1790605",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 47,
+      "won": false,
+      "turns": 27
+    },
+    {
+      "game_id": "1830847",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 48,
+      "won": false,
+      "turns": 36
+    },
+    {
+      "game_id": "1830847",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 48,
+      "won": false,
+      "turns": 33
+    },
+    {
+      "game_id": "1754338",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 49,
+      "won": false,
+      "turns": 40
+    },
+    {
+      "game_id": "1754338",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 49,
+      "won": false,
+      "turns": 49
+    },
+    {
+      "game_id": "1842935",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 50,
+      "won": false,
+      "turns": 40
+    },
+    {
+      "game_id": "1842935",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 50,
+      "won": false,
+      "turns": 41
+    },
+    {
+      "game_id": "1780898",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 51,
+      "won": false,
+      "turns": 48
+    },
+    {
+      "game_id": "1780898",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 51,
+      "won": false,
+      "turns": 43
+    },
+    {
+      "game_id": "1822262",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 52,
+      "won": false,
+      "turns": 44
+    },
+    {
+      "game_id": "1822262",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 52,
+      "won": false,
+      "turns": 53
+    },
+    {
+      "game_id": "1779366",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 53,
+      "won": true,
+      "turns": 43
+    },
+    {
+      "game_id": "1779366",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 53,
+      "won": false,
+      "turns": 43
+    },
+    {
+      "game_id": "1834641",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 54,
+      "won": false,
+      "turns": 56
+    },
+    {
+      "game_id": "1834641",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 54,
+      "won": false,
+      "turns": 61
+    },
+    {
+      "game_id": "1808386",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 55,
+      "won": false,
+      "turns": 66
+    },
+    {
+      "game_id": "1808386",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 55,
+      "won": false,
+      "turns": 55
+    }
+  ],
+  "after": [
+    {
+      "game_id": "1760231",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 46,
+      "won": false,
+      "turns": 40
+    },
+    {
+      "game_id": "1760231",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 46,
+      "won": false,
+      "turns": 27
+    },
+    {
+      "game_id": "1790605",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 47,
+      "won": false,
+      "turns": 82
+    },
+    {
+      "game_id": "1790605",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 47,
+      "won": false,
+      "turns": 31
+    },
+    {
+      "game_id": "1830847",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 48,
+      "won": false,
+      "turns": 36
+    },
+    {
+      "game_id": "1830847",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 48,
+      "won": false,
+      "turns": 33
+    },
+    {
+      "game_id": "1754338",
+      "phase": "early",
+      "cnn_colour": "RED",
+      "seed": 49,
+      "won": false,
+      "turns": 36
+    },
+    {
+      "game_id": "1754338",
+      "phase": "early",
+      "cnn_colour": "BLUE",
+      "seed": 49,
+      "won": false,
+      "turns": 51
+    },
+    {
+      "game_id": "1842935",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 50,
+      "won": false,
+      "turns": 40
+    },
+    {
+      "game_id": "1842935",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 50,
+      "won": false,
+      "turns": 41
+    },
+    {
+      "game_id": "1780898",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 51,
+      "won": false,
+      "turns": 44
+    },
+    {
+      "game_id": "1780898",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 51,
+      "won": false,
+      "turns": 43
+    },
+    {
+      "game_id": "1822262",
+      "phase": "middle",
+      "cnn_colour": "RED",
+      "seed": 52,
+      "won": false,
+      "turns": 50
+    },
+    {
+      "game_id": "1822262",
+      "phase": "middle",
+      "cnn_colour": "BLUE",
+      "seed": 52,
+      "won": false,
+      "turns": 55
+    },
+    {
+      "game_id": "1779366",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 53,
+      "won": true,
+      "turns": 43
+    },
+    {
+      "game_id": "1779366",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 53,
+      "won": false,
+      "turns": 43
+    },
+    {
+      "game_id": "1834641",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 54,
+      "won": false,
+      "turns": 56
+    },
+    {
+      "game_id": "1834641",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 54,
+      "won": false,
+      "turns": 61
+    },
+    {
+      "game_id": "1808386",
+      "phase": "late",
+      "cnn_colour": "RED",
+      "seed": 55,
+      "won": false,
+      "turns": 66
+    },
+    {
+      "game_id": "1808386",
+      "phase": "late",
+      "cnn_colour": "BLUE",
+      "seed": 55,
+      "won": false,
+      "turns": 55
+    }
+  ]
+}

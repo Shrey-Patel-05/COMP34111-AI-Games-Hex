@@ -116,3 +116,15 @@ class CNN11ReplayAgent(CNN11SearchAgent):
     """Search agent with CNN weights updated from tactical replays."""
 
     checkpoint = CNN11LinearAgent.checkpoint.with_name("weights_11x11_replay.pt")
+
+
+class CNN11AzaleaAgent(CNN11ReplayAgent):
+    """Replay CNN further trained on games against Azalea."""
+
+    checkpoint = CNN11ReplayAgent.checkpoint.with_name("weights_11x11_azalea.pt")
+
+
+class CNN11Azalea1000Agent(CNN11AzaleaAgent):
+    """Azalea-trained CNN with 1,000 additional training games."""
+
+    checkpoint = CNN11AzaleaAgent.checkpoint.with_name("weights_11x11_azalea_1000.pt")
