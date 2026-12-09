@@ -201,6 +201,27 @@ the pinned Azalea runtime and Fusekipedia positions as described in the
 [Azalea benchmark guide](experiments/azalea_benchmark/README.md), then run
 `python3 train_hex_azalea.py --workers 3` from the repo root.
 
+`CNN11DeepAzaleaAgent` adds three 16-channel convolutions before pooling.
+Training starts from the replay checkpoint with the new convolutions initialized
+to pass through their inputs. The trainer saves a separate checkpoint and
+evaluates the starting and trained weights on the same held-out continuations.
+After preparing the Azalea runtime and positions, run the following with that
+runtime's Python.
+
+```bash
+python train_hex_azalea.py --deep --games 96 --workers 3
+python Hex.py -p1 "agents.CNNAgent.SearchAgent CNN11DeepAzaleaAgent" -p2 "agents.CNNAgent.SearchAgent CNN11ReplayAgent" --seed 47
+```
+
+`CNN11EightLayerAzaleaAgent` starts from the replay checkpoint and adds five
+convolutions for eight total. The following run trains on 200 Azalea games
+and tests the trained checkpoint on 50 held-out boards, playing both colours.
+
+```bash
+python train_hex_azalea.py --eight-layers --games 200 --test-games 100 --skip-before --workers 8
+python Hex.py -p1 "agents.CNNAgent.SearchAgent CNN11EightLayerAzaleaAgent" -p2 "agents.CNNAgent.SearchAgent CNN11ReplayAgent" --seed 47
+```
+
 ## Run the tests
 
 ```bash

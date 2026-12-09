@@ -72,3 +72,45 @@ docker exec hex python3 Hex.py \
 ```
 
 The [Azalea benchmark guide](azalea_benchmark/README.md) covers the compiled mobility evaluator, the frozen weight selection, and the one-slot Q-learning experiment.
+
+## CNN reply selection and Azalea move rankings
+
+With the Azalea runtime and the Fusekipedia position cache prepared, run the
+following from the repository root with the Azalea runtime's Python.
+
+```sh
+python -m experiments.azalea_cnn_moves --workers 8
+```
+
+The experiment compares replay, replay with one reply slot reserved for a
+fork or a two-distance move, and the same reply search with a CNN trained on
+Azalea's move visits. All three agents use the engine's game clock. The run
+records move times and pairs both colours on the same fresh source games.
+Coverage, per-game results, and the trained checkpoint are written to
+`.cache/hex-experiment/azalea-cnn-moves` by default.
+
+With the trained policy checkpoint in `agents/CNNAgent`, run
+`python -m experiments.azalea_cnn_moves --split-policy --workers 8` to test
+Azalea-trained root ranking with replay continuation evaluation. It plays
+both colours against replay and Azalea on the same 25 boards and writes
+results to `.cache/hex-experiment/azalea-cnn-split`.
+
+Run `python -m experiments.azalea_cnn_expanded --workers 8` to test reserving
+one of six root slots for a two-distance move and extending Azalea
+supervision to continuation positions. The run upweights positions where
+the split agent omitted Azalea's preferred move and compares the shortlist
+change and the expanded checkpoint separately. Each matchup plays both
+colours on fresh early- and middle-game boards. Results and the expanded
+checkpoint are written to `.cache/hex-experiment/azalea-cnn-expanded`.
+Add `--azalea-only` after training to play the three variants against Azalea
+on those boards using the saved checkpoint.
+
+For larger training runs, use `python -m experiments.azalea_cnn_scale --workers 8`.
+This labels 5,000 distinct positions by default and saves checkpoints every two
+epochs. Validation loss selects the checkpoint, and six epochs without an
+improvement can stop training early. The final matches compare direct move
+selection and replay lookahead using the same selected checkpoint. The cached
+labels, checkpoints, validation history, and results are under
+`.cache/hex-experiment/azalea-cnn-scale`.
+Use `--evaluate-epoch 8` to repeat that match test for the saved epoch-8
+checkpoint without relabelling or retraining.

@@ -97,7 +97,10 @@ def replay(game_id: str, moves: list[Move]) -> list[Sample]:
     return samples
 
 
-def select_samples(database: Path, seed: int, pilot_per_phase: int, final_per_phase: int) -> dict:
+def select_samples(
+    database: Path, seed: int, pilot_per_phase: int | dict[str, int],
+    final_per_phase: int | dict[str, int], *, exclude: tuple[Sample, ...] = (),
+) -> dict:
     digest = sha256(database.read_bytes()).hexdigest()
     if digest != DATASET_SHA256:
         raise ValueError(f"Unexpected Fusekipedia snapshot SHA-256: {digest}")
@@ -119,13 +122,14 @@ def select_samples(database: Path, seed: int, pilot_per_phase: int, final_per_ph
                 by_phase[sample.phase].setdefault(game_id, []).append(sample)
 
     random = Random(seed)
-    used_games = set()
-    used_positions = set()
+    used_games = {sample.game_id for sample in exclude}
+    used_positions = {(min(sample.board, sample.board[::-1]), sample.to_move) for sample in exclude}
     splits = {}
-    for split, count in (("pilot", pilot_per_phase), ("final", final_per_phase)):
+    for split, counts in (("pilot", pilot_per_phase), ("final", final_per_phase)):
         selected = {}
         # Assign scarce late positions before early positions.
         for phase in sorted(PHASES, key=lambda phase: len(by_phase[phase])):
+            count = counts if isinstance(counts, int) else counts[phase]
             games = list(by_phase[phase])
             random.shuffle(games)
             selected[phase] = []
@@ -145,6 +149,10 @@ def select_samples(database: Path, seed: int, pilot_per_phase: int, final_per_ph
                         break
             if len(selected[phase]) != count:
                 raise ValueError(f"Insufficient {phase} positions for the {split} split")
-        splits[split] = [sample for batch in zip(*(selected[p] for p in PHASES)) for sample in batch]
+        splits[split] = [
+            selected[phase][index]
+            for index in range(max(map(len, selected.values())))
+            for phase in PHASES if index < len(selected[phase])
+        ]
     return {"dataset_revision": DATASET_REVISION, "dataset_sha256": digest, "seed": seed,
             "rejected_games": rejected, "splits": splits}

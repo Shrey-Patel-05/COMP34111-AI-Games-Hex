@@ -1,11 +1,16 @@
 """Tactical Hex search using the bundled linear agent as a reply model."""
 
 import torch
+from time import perf_counter
 
-from agents.CNNAgent.CNNAgent import CNN11LinearAgent, afterstates
+from agents.Baselines.position import Position
+from agents.Baselines.two_distance import two_distance_scores
+from agents.CNNAgent.CNNAgent import CNN11LinearAgent, DeepHexCNN, EightLayerHexCNN, afterstates
 from agents.QLearningAgent.QLearningAgent import (
     BLUE, RED, QLearningAgent, afterstate, distances, geometry, legal_actions, score,
 )
+from src.Board import Board
+from src.Colour import Colour
 
 WIN = 2.0
 LOSS = -2.0
@@ -65,21 +70,69 @@ def best_response_value(model, cells, size, side, turn):
     return LOSS
 
 
+def diverse_replies(cells, size, side, replies, width, deadline):
+    """Keep the leading linear replies and use the last slot for a fork or two-distance."""
+    if len(replies) <= width or perf_counter() >= deadline:
+        return replies[:width]
+
+    neighbors, _, edges, _ = geometry(size)
+    start, finish = edges[side]
+    forward = distances(cells, side, neighbors, start)
+    if min(forward[cell] for cell in finish) == 2:
+        backward = distances(cells, side, neighbors, finish)
+        for reply in replies:
+            if perf_counter() >= deadline:
+                break
+            if reply == -1 or forward[reply] + backward[reply] != 3:
+                continue
+            after = played(cells, size, side, reply)
+            if len(winning_moves(after, size, side)) >= 2 and not winning_moves(after, size, -side):
+                kept = replies[:width - 1]
+                return replies[:width] if reply in kept else [*kept, reply]
+
+    if perf_counter() >= deadline:
+        return replies[:width]
+    potentials = move_potentials(cells, size)
+    kept = replies[:width - 1]
+    choice = max((move for move in replies[width - 1:]),
+                 key=lambda move: potentials.get(move, float("-inf")))
+    return [*kept, choice]
+
+
+def move_potentials(cells, size):
+    position = Position(Board(size))
+    colours = {RED: Colour.RED, BLUE: Colour.BLUE, 0: None}
+    position.cells[:] = [colours[cell] for cell in cells]
+    return two_distance_scores(position, position.legal_moves())
+
+
+def root_candidates(cells, size, candidates, width, *, use_two_distance=False):
+    shortlist = candidates[:width]
+    if use_two_distance and len(candidates) > width and width > 1:
+        potentials = move_potentials(cells, size)
+        shortlist[-1] = max(candidates[width - 1:],
+                            key=lambda item: potentials.get(item[0], float("-inf")))
+    if not any(action == -1 for action, _ in shortlist):
+        for item in candidates:
+            if item[0] == -1:
+                shortlist[-1] = item
+                break
+    return shortlist
+
+
 @torch.inference_mode()
-def search(model, weights, cells, size, side, turn, width=6, reply_width=3):
+def search(model, weights, cells, size, side, turn, width=6, reply_width=3, *,
+           diverse=False, continuation_model=None, root_two_distance=False):
     if width < 1 or reply_width < 1:
         raise ValueError("Search widths must be positive")
     wins, candidates = tactical_candidates(model, cells, size, side, turn)
     if wins:
         return wins[0]
 
+    evaluator = model if continuation_model is None else continuation_model
     best_action = candidates[0][0]
     best_value = float("-inf")
-    shortlist = candidates[:width]
-    for item in candidates[width:]:
-        if item[0] == -1:
-            shortlist[-1] = item
-            break
+    shortlist = root_candidates(cells, size, candidates, width, use_two_distance=root_two_distance)
     for action, _ in shortlist:
         position = played(cells, size, side, action)
         if winning_moves(position, size, -side):
@@ -91,8 +144,12 @@ def search(model, weights, cells, size, side, turn, width=6, reply_width=3):
                 key=lambda reply: score(weights, afterstate(position, size, -side, reply)),
                 reverse=True,
             )
+            if diverse:
+                replies = diverse_replies(
+                    position, size, -side, replies, reply_width, perf_counter() + 0.004
+                )
             continuation = min(
-                best_response_value(model, played(position, size, -side, reply), size, side, turn + 2)
+                best_response_value(evaluator, played(position, size, -side, reply), size, side, turn + 2)
                 for reply in replies[:reply_width]
             )
         if continuation > best_value:
@@ -103,8 +160,8 @@ def search(model, weights, cells, size, side, turn, width=6, reply_width=3):
 class CNN11SearchAgent(CNN11LinearAgent):
     """CNN with immediate tactics and a short search against linear replies."""
 
-    def __init__(self, colour):
-        super().__init__(colour)
+    def __init__(self, colour, checkpoint=None):
+        super().__init__(colour, checkpoint)
         self.reply_model = QLearningAgent(self.opp_colour())
 
     def choose_action(self, cells, size, side, turn):
@@ -128,3 +185,47 @@ class CNN11Azalea1000Agent(CNN11AzaleaAgent):
     """Azalea-trained CNN with 1,000 additional training games."""
 
     checkpoint = CNN11AzaleaAgent.checkpoint.with_name("weights_11x11_azalea_1000.pt")
+
+
+class CNN11DeepAzaleaAgent(CNN11ReplayAgent):
+    """Six-convolution replay CNN trained against Azalea."""
+
+    model_type = DeepHexCNN
+    checkpoint = CNN11ReplayAgent.checkpoint.with_name("weights_11x11_deep_azalea.pt")
+
+
+class CNN11EightLayerAzaleaAgent(CNN11ReplayAgent):
+    """Eight-convolution replay CNN trained against Azalea."""
+
+    model_type = EightLayerHexCNN
+    checkpoint = CNN11ReplayAgent.checkpoint.with_name("weights_11x11_8layer_azalea.pt")
+
+
+class CNN11DiverseReplyAgent(CNN11ReplayAgent):
+    continuation_model = None
+    root_two_distance = False
+
+    def choose_action(self, cells, size, side, turn):
+        weights = self.reply_model.weights_by_size.get(size, self.reply_model.weights)
+        return search(self.model, weights, cells, size, side, turn, diverse=True,
+                      continuation_model=self.continuation_model, root_two_distance=self.root_two_distance)
+
+
+class CNN11AzaleaPolicyAgent(CNN11DiverseReplyAgent):
+    checkpoint = CNN11ReplayAgent.checkpoint.with_name("weights_11x11_azalea_policy.pt")
+
+
+class CNN11AzaleaRootAgent(CNN11AzaleaPolicyAgent):
+    """Propose root moves with Azalea supervision and evaluate leaves with replay."""
+
+    def __init__(self, colour, checkpoint=None):
+        super().__init__(colour, checkpoint)
+        self.continuation_model = CNN11ReplayAgent.load_model(CNN11ReplayAgent.checkpoint)
+
+
+class CNN11AzaleaHybridRootAgent(CNN11AzaleaRootAgent):
+    root_two_distance = True
+
+
+class CNN11AzaleaExpandedRootAgent(CNN11AzaleaHybridRootAgent):
+    checkpoint = CNN11ReplayAgent.checkpoint.with_name("weights_11x11_azalea_expanded.pt")
