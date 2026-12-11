@@ -101,7 +101,7 @@ favour cells nearer the centre, then row order.
 
 ```bash
 python3 Hex.py -p1 "agents.QLearningAgent.QLearningAgent QLearningAgent" --seed 42 -l
-python3 train_q_learning.py --extra-eval-size 11 --stats docs/q-learning-stats.json
+python3 -m agents.QLearningAgent.train_q_learning --extra-eval-size 11 --stats docs/q-learning-stats.json
 ```
 
 To play Red against the Q-learning agent in your terminal, run this from the
@@ -126,17 +126,20 @@ each model, disables exploration, and compares it against the same opponent
 policies with seeds held out from training. Decision timings measure move
 selection in the runner and exclude engine IPC and logging.
 
-The default run trains on 5×5 boards and saves the model next to the agent.
+The bundled agent loads `continuation_weights.json`, which includes saved
+openings and 11×11-specific weights. The training command above trains a
+separate 5×5 checkpoint and saves it as `weights.json` next to the agent.
 The optional 11×11 evaluation measures transfer to the standard board size.
 Use `--weights` to save a trial checkpoint elsewhere. The benchmark report
 records configuration, side-specific wins, swaps, and decision times.
-[Benchmark results](docs/q-learning-stats.json)
+[Benchmark results for the bundled checkpoint](docs/q-learning-continuation-stats.json)
 
 To test openings against the heuristic's swap and placement replies:
 
 ```bash
-python3 train_hex_opening.py docs/q-learning-heuristic-heavy-stats.json docs/q-learning-opening-stats.json --model agents/QLearningAgent/opening_weights.json
-python3 Hex.py -p1 "agents.QLearningAgent.QLearningAgent OpeningQLearningAgent" --seed 42 -l
+python3 -m agents.QLearningAgent.train_q_learning --episodes 4400 --heuristic-pairs 10 --stats docs/q-learning-heuristic-heavy-stats.json
+python3 -m agents.QLearningAgent.train_hex_opening docs/q-learning-heuristic-heavy-stats.json docs/q-learning-opening-stats.json --model agents/QLearningAgent/opening_weights.json
+python3 -m agents.QLearningAgent.train_hex_continuation agents/QLearningAgent/opening_weights.json docs/q-learning-continuation-reproduced-stats.json
 ```
 
 The experiment sweeps 5×5 openings, retrains continuation play if no opening
@@ -155,72 +158,21 @@ every 10 games.
 With CPU PyTorch installed, train and play from the repository root:
 
 ```bash
-python3 train_hex_cnn.py
+python3 -m agents.CNNAgent.train_hex_cnn
 python3 Hex.py -p1 "agents.CNNAgent.CNNAgent CNNAgent" --seed 42
 ```
 
 The default run trains on 5×5, evaluates on 5×5 and 11×11 with held-out
-seeds, and writes the checkpoint and evaluation report. Use `--checkpoint`
+seeds, and writes the [CNN checkpoint](agents/CNNAgent/weights.pt) and
+[evaluation report](docs/cnn-q-learning-stats.json). Use `--checkpoint`
 and `--stats` to save an experimental run elsewhere.
 
-Play the 11×11 fine-tuned checkpoint with:
+## HexZero JEPA training
 
-```bash
-python3 Hex.py -p1 "agents.CNNAgent.CNNAgent CNN11Agent" --seed 43
-```
-
-To reproduce the fine-tuning run, start from the 5×5 checkpoint:
-
-```bash
-python3 train_hex_cnn.py --size 11 --episodes 600 --seed 43 --alpha 0.0003 --eval-games-per-side 16 --init-checkpoint agents/CNNAgent/weights.pt --checkpoint agents/CNNAgent/weights_11x11.pt --stats docs/cnn-q-learning-11x11-stats.json
-```
-
-Use `--opponent linear-q` to train against the frozen linear Q-learning
-checkpoint with its usual move ordering. The checkpoint trained this way
-is available as `CNN11LinearAgent`:
-
-```bash
-python3 train_hex_cnn.py --size 11 --episodes 400 --seed 44 --alpha 0.0003 --eval-games-per-side 16 --opponent linear-q --init-checkpoint agents/CNNAgent/weights.pt --checkpoint agents/CNNAgent/weights_11x11_linear.pt --stats docs/cnn-q-learning-vs-linear-stats.json
-python3 Hex.py -p1 "agents.CNNAgent.CNNAgent CNN11LinearAgent" -p2 "agents.QLearningAgent.QLearningAgent QLearningAgent" --seed 44
-```
-
-`CNN11SearchAgent` checks immediate wins and blocks, then evaluates up to
-six candidate moves against the linear model's top three replies. It picks
-the move with the best worst-case continuation. `CNN11ReplayAgent`
-uses the same search with weights updated on replayed positions and
-alternative continuations. Reproduce the training and opening benchmark with
-`python3 train_hex_replay.py`.
-
-```bash
-python3 Hex.py -p1 "agents.CNNAgent.SearchAgent CNN11ReplayAgent" -p2 "agents.QLearningAgent.QLearningAgent QLearningAgent" --seed 45
-```
-
-`CNN11AzaleaAgent` uses the same search with a checkpoint fine-tuned on
-continuations played against Azalea. To reproduce the training run, prepare
-the pinned Azalea runtime and Fusekipedia positions as described in the
-[Azalea benchmark guide](experiments/azalea_benchmark/README.md), then run
-`python3 train_hex_azalea.py --workers 3` from the repo root.
-
-`CNN11DeepAzaleaAgent` adds three 16-channel convolutions before pooling.
-Training starts from the replay checkpoint with the new convolutions initialized
-to pass through their inputs. The trainer saves a separate checkpoint and
-evaluates the starting and trained weights on the same held-out continuations.
-After preparing the Azalea runtime and positions, run the following with that
-runtime's Python.
-
-```bash
-python train_hex_azalea.py --deep --games 96 --workers 3
-python Hex.py -p1 "agents.CNNAgent.SearchAgent CNN11DeepAzaleaAgent" -p2 "agents.CNNAgent.SearchAgent CNN11ReplayAgent" --seed 47
-```
-
-`CNN11EightLayerAzaleaAgent` starts from the replay checkpoint and adds five
-convolutions for eight total. The following run trains on 200 Azalea games
-and tests the trained checkpoint on 50 held-out boards, playing both colours.
-
-```bash
-python train_hex_azalea.py --eight-layers --games 200 --test-games 100 --skip-before --workers 8
-python Hex.py -p1 "agents.CNNAgent.SearchAgent CNN11EightLayerAzaleaAgent" -p2 "agents.CNNAgent.SearchAgent CNN11ReplayAgent" --seed 47
-```
+From the repository root, run `python3 -m agents.HexZero.hexzero_jepa --help`
+for self-play and fine-tuning options, or
+`python3 -m agents.HexZero.hexzero_jepa_strength --help` for the teacher-search
+training and match commands.
 
 ## Run the tests
 

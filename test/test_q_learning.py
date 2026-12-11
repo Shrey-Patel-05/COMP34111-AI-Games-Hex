@@ -5,10 +5,10 @@ from unittest.mock import patch
 from agents.QLearningAgent.QLearningAgent import (
     BLUE, RED, ContinuationQLearningAgent, OpeningQLearningAgent, afterstate, features,
 )
+from agents.QLearningAgent import train_q_learning
 from src.Board import Board
 from src.Colour import Colour
 from src.Move import Move
-from train_q_learning import INITIAL, play
 
 
 class TestQLearning(unittest.TestCase):
@@ -39,10 +39,10 @@ class TestQLearning(unittest.TestCase):
 
         for side, expected in ((RED, [0.125, 1.0]), (BLUE, [-1.0])):
             with self.subTest(side=side):
-                with patch("train_q_learning.greedy", side_effect=scripted_greedy):
-                    with patch("train_q_learning.update") as update:
-                        won, _, swapped = play(
-                            2, side, list(INITIAL), "heuristic", random.Random(42),
+                with patch.object(train_q_learning, "greedy", side_effect=scripted_greedy):
+                    with patch.object(train_q_learning, "update") as update:
+                        won, _, swapped = train_q_learning.play(
+                            2, side, list(train_q_learning.INITIAL), "heuristic", random.Random(42),
                             alpha=0.1, gamma=0.5,
                         )
                 self.assertEqual(won, side == RED)
@@ -50,7 +50,7 @@ class TestQLearning(unittest.TestCase):
                 self.assertEqual([call.args[2] for call in update.call_args_list], expected)
 
     def test_forced_opening_and_swap_branches(self):
-        weights = tuple(list(INITIAL))
+        weights = tuple(list(train_q_learning.INITIAL))
         for force_swap in (False, True):
             with self.subTest(force_swap=force_swap):
                 decisions = []
@@ -59,8 +59,8 @@ class TestQLearning(unittest.TestCase):
                     decisions.append((side, model is weights, -1 in actions))
                     return sum(cell != 0 for cell in cells), (1.0,), 0.25
 
-                with patch("train_q_learning.greedy", side_effect=scripted_greedy):
-                    won, _, swapped = play(
+                with patch.object(train_q_learning, "greedy", side_effect=scripted_greedy):
+                    won, _, swapped = train_q_learning.play(
                         2, RED, weights, "heuristic", random.Random(42),
                         opening=0, force_swap=force_swap,
                     )

@@ -15,7 +15,7 @@ FEATURES = (
     "bias", "connection", "opponent_connection", "bridges",
     "alternative_routes", "win",
 )
-WEIGHTS_PATH = Path(__file__).with_name("weights.json")
+WEIGHTS_PATH = Path(__file__).with_name("continuation_weights.json")
 RED, BLUE = 1, -1
 
 
@@ -178,12 +178,8 @@ class QLearningAgent(AgentBase):
 
 
 class OpeningQLearningAgent(QLearningAgent):
-    """Continuation weights and size-specific openings from the opening experiment."""
-
-    weights_path = Path(__file__).with_name("opening_weights.json")
+    """Compatibility entry point for the bundled continuation agent."""
 
 
-class ContinuationQLearningAgent(OpeningQLearningAgent):
+class ContinuationQLearningAgent(QLearningAgent):
     """Opening agent with fine-tuned continuation weights on 11×11."""
-
-    weights_path = Path(__file__).with_name("continuation_weights.json")
