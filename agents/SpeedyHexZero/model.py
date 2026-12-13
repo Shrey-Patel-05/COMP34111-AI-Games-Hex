@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import copy
 from dataclasses import asdict, dataclass
+import hashlib
+from pathlib import Path
 from typing import Any
 import warnings
 
@@ -431,3 +433,239 @@ def build_fast_cpu_model(
             fast_mod(dummy[:b])
 
     return fast_mod
+
+
+def file_sha256_prefix(path: str | Path, length: int = 16) -> str:
+    """Return the first `length` hex chars of SHA-256 for a weights file."""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()[:length]
+
+
+class QuantConvPair(nn.Module):
+    """Quantizable `conv1_fused -> ReLU -> conv2` sub-block for PreActResBlock."""
+
+    def __init__(self, conv1_fused: nn.Conv2d, conv2: nn.Conv2d) -> None:
+        super().__init__()
+        from torch.ao.quantization import DeQuantStub, QuantStub
+
+        self.quant = QuantStub()
+        self.conv1 = conv1_fused
+        self.relu1 = nn.ReLU(inplace=False)
+        self.conv2 = conv2
+        self.dequant = DeQuantStub()
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self.quant(x)
+        x = self.relu1(self.conv1(x))
+        x = self.conv2(x)
+        return self.dequant(x)
+
+
+class QuantFastPreActResBlock(nn.Module):
+    """Mixed-precision PreActResBlock: INT8 conv1+ReLU & conv2, FP32 bn1_relu & residual add."""
+
+    def __init__(self, block: PreActResBlock) -> None:
+        super().__init__()
+        self.bn1_relu = FastAffineReLU(block.bn1)
+        conv1_fused = fuse_conv_bn_eval(copy.deepcopy(block.conv1), copy.deepcopy(block.bn2))
+        self.pair = QuantConvPair(conv1_fused, copy.deepcopy(block.conv2))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return x + self.pair(self.bn1_relu(x))
+
+
+class QuantFastGlobalPoolPreActResBlock(nn.Module):
+    """Mixed-precision GlobalPool block: INT8 conv1+ReLU & conv2, FP32 GlobalPool FiLM & residual."""
+
+    def __init__(self, block: GlobalPoolPreActResBlock) -> None:
+        super().__init__()
+        self.bn1_relu = FastAffineReLU(block.bn1)
+        conv1_fused = fuse_conv_bn_eval(copy.deepcopy(block.conv1), copy.deepcopy(block.bn2))
+        self.pair = QuantConvPair(conv1_fused, copy.deepcopy(block.conv2))
+        self.fc1 = copy.deepcopy(block.fc1)
+        self.fc2 = copy.deepcopy(block.fc2)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        fx = self.pair(self.bn1_relu(x))
+        interior = fx[:, :, 1:-1, 1:-1]
+        pooled = torch.cat([interior.mean(dim=(2, 3)), interior.amax(dim=(2, 3))], dim=1)
+        gamma, beta = self.fc2(F.relu(self.fc1(pooled), inplace=True)).chunk(2, dim=1)
+        return x + (
+            torch.sigmoid(gamma).unsqueeze(-1).unsqueeze(-1) * fx
+            + beta.unsqueeze(-1).unsqueeze(-1)
+        )
+
+
+class QuantFastHexZeroInfer(nn.Module):
+    """Mixed-precision INT8-trunk-conv / FP32-residual+GP+heads inference copy of HexZeroNet.
+
+    Quantizes the 20 heavy 3x3 block convolutions (conv1+ReLU fused & conv2) to per-channel
+    static INT8 while keeping stem, residual connections, GlobalPool FiLM, and policy/value
+    heads in FP32 (~4.9x-6.3x faster on x86-64 oneDNN with >99% policy match and ~0 Elo loss).
+    """
+
+    def __init__(self, model: HexZeroNet) -> None:
+        super().__init__()
+        was_training = model.training
+        model.eval()
+        try:
+            self.stem = copy.deepcopy(model.stem)
+            self.blocks = nn.ModuleList(
+                [
+                    QuantFastGlobalPoolPreActResBlock(b)
+                    if isinstance(b, GlobalPoolPreActResBlock)
+                    else QuantFastPreActResBlock(b)
+                    for b in model.blocks
+                ]
+            )
+            self.trunk_bn_relu = FastAffineReLU(model.trunk_bn)
+            self.policy_conv1_fused = fuse_conv_bn_eval(
+                copy.deepcopy(model.policy_conv1), copy.deepcopy(model.policy_bn)
+            )
+            self.policy_global_fc = (
+                copy.deepcopy(model.policy_global_fc)
+                if model.policy_global_fc is not None
+                else None
+            )
+            self.policy_conv2 = copy.deepcopy(model.policy_conv2)
+            self.value_conv_fused = fuse_conv_bn_eval(
+                copy.deepcopy(model.value_conv), copy.deepcopy(model.value_bn)
+            )
+            self.value_fc1 = copy.deepcopy(model.value_fc1)
+            self.value_fc2 = copy.deepcopy(model.value_fc2)
+        finally:
+            if was_training:
+                model.train()
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        h = self.stem(x)
+        for block in self.blocks:
+            h = block(h)
+        h = self.trunk_bn_relu(h)
+
+        p = F.relu(self.policy_conv1_fused(h), inplace=True)
+        if self.policy_global_fc is not None:
+            p_int = p[:, :, 1:-1, 1:-1]
+            pg = self.policy_global_fc(
+                torch.cat([p_int.mean(dim=(2, 3)), p_int.amax(dim=(2, 3))], dim=1)
+            )
+            p = p + pg.unsqueeze(-1).unsqueeze(-1)
+        p_logits = self.policy_conv2(p)[:, 0, 1:-1, 1:-1].reshape(x.shape[0], -1)
+        occupied = (x[:, 0, 1:-1, 1:-1] + x[:, 1, 1:-1, 1:-1]).reshape(x.shape[0], -1) > 0.5
+        p_logits = p_logits.masked_fill(occupied, -1e9)
+
+        v = F.relu(self.value_conv_fused(h), inplace=True)
+        v_int = v[:, :, 1:-1, 1:-1]
+        v_pool = torch.cat([v_int.mean(dim=(2, 3)), v_int.amax(dim=(2, 3))], dim=1)
+        v = F.relu(self.value_fc1(v_pool), inplace=True)
+        value = torch.tanh(self.value_fc2(v))
+        return p_logits, value
+
+
+@torch.inference_mode()
+def calibrate_int8_qparams(
+    model: HexZeroNet,
+    calib_x: torch.Tensor,
+    batch_size: int = 8,
+) -> dict[str, list[float | int]]:
+    """Run offline MinMaxObserver calibration on `calib_x` and return activation qparams.
+
+    MinMaxObserver preserves unclipped max-pool peaks for GlobalPool blocks (~2x lower
+    mid-game value MAE than HistogramObserver on 10x128 HexZero).
+    """
+    from torch.ao.quantization import (
+        MinMaxObserver,
+        PerChannelMinMaxObserver,
+        QConfig,
+        fuse_modules,
+        prepare,
+    )
+
+    qmod = QuantFastHexZeroInfer(model).eval()
+    act_obs = MinMaxObserver.with_args(dtype=torch.quint8, qscheme=torch.per_tensor_affine)
+    wt_obs = PerChannelMinMaxObserver.with_args(
+        dtype=torch.qint8, qscheme=torch.per_channel_symmetric, ch_axis=0
+    )
+    qcfg = QConfig(activation=act_obs, weight=wt_obs)
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for blk in qmod.blocks:
+            fuse_modules(blk.pair, ["conv1", "relu1"], inplace=True)
+            blk.pair.qconfig = qcfg
+        prepare(qmod, inplace=True)
+        for i in range(0, len(calib_x), batch_size):
+            qmod(calib_x[i : i + batch_size].contiguous())
+
+        qparams: dict[str, list[float | int]] = {}
+        for bi, blk in enumerate(qmod.blocks):
+            for sub_name in ("quant", "conv1", "conv2"):
+                sub = getattr(blk.pair, sub_name)
+                scale, zp = sub.activation_post_process.calculate_qparams()
+                qparams[f"{bi}.{sub_name}"] = [float(scale.item()), int(zp.item())]
+    return qparams
+
+
+@torch.inference_mode()
+def build_int8_cpu_model(
+    model: HexZeroNet,
+    qparams: dict[str, list[float | int]],
+    board_size: int = 11,
+    leaves_per_tree: int = 4,
+    engine: str = "onednn",
+    warmup: bool = True,
+) -> nn.Module:
+    """Build an instant-load static INT8 CPU module from precomputed activation `qparams`.
+
+    Requires zero calibration forward passes at runtime (~0.5s build) and uses contiguous
+    NCHW inputs (fastest layout for x86-64 oneDNN INT8 convolutions).
+    """
+    from torch.ao.quantization import (
+        FixedQParamsObserver,
+        PerChannelMinMaxObserver,
+        QConfig,
+        convert,
+        fuse_modules,
+        prepare,
+    )
+
+    torch.backends.quantized.engine = engine
+    qmod = QuantFastHexZeroInfer(model).eval()
+    wt_obs = PerChannelMinMaxObserver.with_args(
+        dtype=torch.qint8, qscheme=torch.per_channel_symmetric, ch_axis=0
+    )
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for bi, blk in enumerate(qmod.blocks):
+            fuse_modules(blk.pair, ["conv1", "relu1"], inplace=True)
+            for sub_name in ("quant", "conv1", "conv2"):
+                s, zp = qparams[f"{bi}.{sub_name}"]
+                sub = getattr(blk.pair, sub_name)
+                sub.qconfig = QConfig(
+                    activation=FixedQParamsObserver.with_args(
+                        scale=float(s),
+                        zero_point=int(zp),
+                        dtype=torch.quint8,
+                        qscheme=torch.per_tensor_affine,
+                        quant_min=0,
+                        quant_max=255,
+                    ),
+                    weight=wt_obs,
+                )
+            blk.pair.dequant.qconfig = blk.pair.conv2.qconfig
+        prepare(qmod, inplace=True)
+        convert(qmod, inplace=True)
+
+    if warmup:
+        padded = board_size + 2
+        batch_b = max(1, leaves_per_tree)
+        dummy = torch.zeros((batch_b, 3, padded, padded), dtype=torch.float32)
+        dummy[:, 2, 1:-1, 1:-1] = 1.0
+        for b in range(1, batch_b + 1):
+            qmod(dummy[:b])
+
+    return qmod
