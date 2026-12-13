@@ -22,6 +22,29 @@ To compare disagreement against selecting extensions by closeness to the shallow
 
 Each run saves `plan.json`, `games.jsonl`, and `summary.json`. The summary includes paired outcomes, a 95% interval resampled by source game, completed-move timings, and engine end reasons. Historical moves provide the starting board and turn. The engine determines each continuation result.
 
+## Paired model benchmark
+
+The [model runner](run_model_benchmark.py) uses the same held-out position manifest and plays each board in both colour assignments. The default run plays 48 games, with eight boards per phase, comparing SpeedyHexZero JEPA with regular HexZero JEPA. Use `--boards-per-phase 1` for a six-game smoke test.
+
+```sh
+docker exec hex python3 -m experiments.run_model_benchmark \
+  --out .cache/hex-experiment/jepa-paired
+```
+
+Pass `--agent NAME MODULE CLASS` twice for a different matchup.
+
+```sh
+docker exec hex python3 -m experiments.run_model_benchmark \
+  --agent uct agents.Baselines.UCTAgent UCTAgent \
+  --agent naive agents.DefaultAgents.NaiveAgent NaiveAgent \
+  --boards-per-phase 1 --move-limit 2 \
+  --out .cache/hex-experiment/uct-vs-naive-smoke
+```
+
+`--move-limit` sets the hard wall-clock deadline per move in seconds and defaults to 2. The [JEPA wrappers](model_benchmark_agents.py) set their own 200 ms search target. Custom agents receive a colour at construction and manage their own search targets.
+
+The runner writes the plan, per-game records, and summary to `--out`. Reuse the directory to resume with the same plan. Use a fresh directory after changing agents, checkpoints, or settings. Keep the cached position manifest to reproduce the historical board selection.
+
 ## Combined ranking
 
 `CombinedRankingAgent` ranks all legal moves by the mean of their shortest-path and move-badness ranks. Ties within either heuristic receive average ranks. Ties in the combined score preserve shortest-path order. Move badness is the sum of both players’ two-distance potentials minus its minimum over legal cells. The existing two-distance score is the negative of that sum, so it already supplies the move-badness ordering. See [van Rijswijck’s thesis, §5.4](https://www.collectionscanada.gc.ca/obj/s4/f2/dsk1/tape3/PQDD_0013/MQ59892.pdf).

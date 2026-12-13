@@ -43,7 +43,8 @@ MOVE_LIMIT = 0.25
 class BenchmarkProxy(AgentProxy):
     """Apply a per-move deadline and account for CPU time in the agent process."""
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, move_limit=None, **kwargs):
+        self.move_limit = MOVE_LIMIT if move_limit is None else move_limit
         self.move_deadline = None
         self.moves_wall_ns = []
         self.moves_cpu_ns = []
@@ -62,7 +63,7 @@ class BenchmarkProxy(AgentProxy):
 
     def make_move(self, turn, board, opp_move):
         before_cpu, before_wall = self._cpu_ns(), self.used_s
-        self.move_deadline = perf_counter() + MOVE_LIMIT
+        self.move_deadline = perf_counter() + self.move_limit
         try:
             move = super().make_move(turn, board, opp_move)
             if move is not None:
@@ -74,12 +75,13 @@ class BenchmarkProxy(AgentProxy):
             self.moves_cpu_ns.append(self._cpu_ns() - before_cpu)
 
 
-def play(sample, seats, seeds, *, agents=AGENTS):
+def play(sample, seats, seeds, *, agents=AGENTS, move_limit=None):
     with ExitStack() as stack:
         proxies = {}
         for colour, agent_name, seed in zip(Colour, seats, seeds, strict=True):
             agent = agents[agent_name]
-            proxy = BenchmarkProxy(f"{agent.__module__} {agent.__name__}", colour, seed=seed)
+            spec = agent if isinstance(agent, str) else f"{agent.__module__} {agent.__name__}"
+            proxy = BenchmarkProxy(spec, colour, seed=seed, move_limit=move_limit)
             stack.callback(proxy.close)
             proxies[agent_name] = proxy
         log = StringIO()
