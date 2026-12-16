@@ -43,6 +43,15 @@ class DisagreementAgent(AlphaBetaAgent):
     def _search_root_candidate(self, position, cell, depth, alpha, beta):
         return self._search_move(position, cell, self.colour, depth, alpha, beta)
 
+    def _extension_deadline(self, position, shallow_scores):
+        return self.deadline
+
+    def _extension_alpha(self, score, position):
+        return score
+
+    def _final_root_choice(self, position, incumbent, shallow_scores, exact_deep_scores):
+        return incumbent
+
     def _choose_move(self, position: Position, candidates: list[int], scores: dict[int, int]) -> int:
         self.last_search = {"shallow": 0, "eligible": 0, "extended": 0, "changed": False}
         fallback = candidates[0]
@@ -79,18 +88,26 @@ class DisagreementAgent(AlphaBetaAgent):
         else:
             contenders.sort(key=shallow_scores.__getitem__, reverse=True)
 
+        exact_deep_scores = {}
         if contenders:
+            self.deadline = self._extension_deadline(position, shallow_scores)
             try:
                 best_deep = self._search_root_candidate(position, incumbent, 3, -bound, bound)
+                exact_deep_scores[incumbent] = best_deep
                 for cell in contenders:
-                    score = self._search_root_candidate(position, cell, 3, best_deep, bound)
+                    alpha = self._extension_alpha(best_deep, position)
+                    score = self._search_root_candidate(position, cell, 3, alpha, bound)
+                    if score > alpha:
+                        exact_deep_scores[cell] = score
                     self.last_search["extended"] += 1
                     if score > best_deep:
                         incumbent, best_deep = cell, score
                         self.last_search["changed"] = True
             except SearchTimeout:
                 pass
-        return incumbent
+            finally:
+                self.deadline = deadline
+        return self._final_root_choice(position, incumbent, shallow_scores, exact_deep_scores)
 
 
 class CloseScoreAgent(DisagreementAgent):

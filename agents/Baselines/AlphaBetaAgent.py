@@ -74,6 +74,15 @@ class AlphaBetaAgent(AgentBase):
     def _evaluate_leaf(self, position: Position, colour: Colour) -> int | float:
         return position.evaluate(colour)
 
+    def _ordered_replies(self, position: Position, colour: Colour) -> list[int]:
+        moves = position.legal_moves()
+        # Prefer nearby contestable cells without evaluating every afterstate.
+        moves.sort(key=lambda cell: (
+            -sum(position.cells[other] is not None for other in position.neighbours[cell]),
+            position.centre_distance(cell),
+        ))
+        return moves[:self.BEAM_WIDTH]
+
     def _negamax(
         self, position: Position, previous: Colour, last_cell: int, depth: int, alpha: int, beta: int
     ) -> int:
@@ -94,14 +103,7 @@ class AlphaBetaAgent(AgentBase):
         if threats:
             moves = list(threats)
         else:
-            moves = position.legal_moves()
-            # Prefer nearby contestable cells at interior nodes without a full
-            # shortest-path evaluation for every possible placement.
-            moves.sort(key=lambda cell: (
-                -sum(position.cells[other] is not None for other in position.neighbours[cell]),
-                position.centre_distance(cell),
-            ))
-            moves = moves[:self.BEAM_WIDTH]
+            moves = self._ordered_replies(position, colour)
 
         best = -position.win_score
         for cell in moves:

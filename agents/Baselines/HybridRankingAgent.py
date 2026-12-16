@@ -22,14 +22,18 @@ class HybridRankingAgent(CombinedRankingAgent):
         self, position: Position, candidates: list[int], scores: dict[int, int],
         two_scores: dict[int, int],
     ) -> tuple[list[int], int]:
-        shortlist = self._shortlist(candidates, scores, two_scores)
         opponent = Colour.opposite(self.colour)
         if position.shortest_path(opponent) <= 2:
+            shortlist = self._shortlist(candidates, scores, two_scores)
             shortlist = self._screen_forks(position, opponent, shortlist, candidates)
         else:
+            shortlist = self._quiet_shortlist(position, candidates, scores, two_scores)
             shortlist = self._offer_root_slot(position, shortlist, candidates)
         shortlist = self._learned_order(position, shortlist)
         return shortlist, shortlist[0]
+
+    def _quiet_shortlist(self, position, candidates, scores, two_scores):
+        return self._shortlist(candidates, scores, two_scores)
 
     def _screen_forks(
         self, position: Position, opponent: Colour, shortlist: list[int], candidates: list[int],

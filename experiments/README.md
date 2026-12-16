@@ -62,3 +62,18 @@ docker exec hex python3 Hex.py \
 ```
 
 The [Azalea benchmark guide](azalea_benchmark/README.md) covers the compiled mobility evaluator, the frozen weight selection, and the one-slot Q-learning experiment.
+
+## Model E and the HexZero policy slot
+
+| Agent | Class | Search |
+| --- | --- | --- |
+| Hybrid alpha-beta (Model E) | [`CurrentSlotBridgeResistanceAgent`](../agents/Baselines/SearchArchitectureAgent.py) | Circuit-current root ranking, one bridge candidate slot, bridge-aware reply ordering, and a resistance tie-break |
+| Model E with an AlphaZero policy slot | [`HexZeroPolicySlotAgent`](../agents/Baselines/HexZeroTransferAgent.py) | On 11×11, the HexZero policy can replace the last shortlist entry with one eligible candidate from its top six legal moves. Alpha-beta chooses the move. |
+
+Run these agents in a Python environment with NumPy, SciPy, and Numba. The policy-slot agent also uses PyTorch and the bundled [`hex11_100k.pt` checkpoint](../agents/HexZero/hex11_100k.pt). The [Azalea runtime setup](azalea_benchmark/README.md#run-in-the-coursework-container) includes the pinned Numba dependencies for Docker.
+
+```sh
+python3 Hex.py \
+  -p1 "agents.Baselines.SearchArchitectureAgent CurrentSlotBridgeResistanceAgent" \
+  -p2 "agents.Baselines.HexZeroTransferAgent HexZeroPolicySlotAgent"
+```
